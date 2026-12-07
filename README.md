@@ -97,3 +97,9 @@ Lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de proponer cambios. Los cambios se
 ## Seguridad y licencia
 
 Consulta [SECURITY.md](SECURITY.md) para reportar vulnerabilidades. La licencia del proyecto todavía debe ser seleccionada y aprobada por el equipo; revisa [LICENSE](LICENSE) antes de reutilizar o distribuir el código.
+
+## Preparación RC1 y QA
+
+- [Notas de versión v1.0.0-rc.1](docs/RELEASE_NOTES_v1.0.0-rc.1.md) documentan dependencias, ejecución y estado real de validación.
+- Issue de seguimiento para los recorridos manuales pendientes: [QA RC1, TC-02 a TC-13](https://github.com/estluismiguelyucrate-blip/PR2-2026-STOXX/issues/2).
+- En el clon limpio, la suite automatizada se ejecutó en Release con **5 aprobadas, 0 fallidas y 0 omitidas**. La matriz manual mantiene sus 12 casos restantes pendientes de ejecución/evidencia.
