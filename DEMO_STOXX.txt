@@ -1,0 +1,7 @@
+DEMO EN LINEA DE STOXX
+
+Enlace (Render): https://stocks-con-3x.onrender.com/
+
+Para probar: abrir el enlace en un navegador con conexion a Internet. No hace falta instalar Visual Studio ni clonar el repositorio.
+
+Si Render no responde al primer intento, comprobar de nuevo en unos segundos. La disponibilidad depende del servicio publicado.

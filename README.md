@@ -6,7 +6,7 @@ Aplicación web académica para registrar ventas, controlar inventario y consult
 
 - **Proyecto:** PR2-2026-STOXX.
 - **Tipo:** MVP académico en desarrollo y validación.
-- **Aplicación publicada:** [stocks-con-3x.onrender.com](https://stocks-con-3x.onrender.com/). La disponibilidad y la configuración de la cuenta administradora deben verificarse antes de cada demostración.
+- **Aplicación publicada:** [stocks-con-3x.onrender.com](https://stocks-con-3x.onrender.com/). La [nota rápida de acceso para la demostración](DEMO_STOXX.txt) permite compartir el enlace; la disponibilidad y la configuración de la cuenta administradora deben verificarse antes de cada demostración.
 - **Estado de calidad:** hay pruebas automatizadas y resultados de pruebas manuales en el clon local; consulta la [matriz de QA](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md) y el [registro de la ejecución manual del 6-12-2026](QA/evidencias/E-09-pruebas-manuales-2026-12-06.md). La conexión SQL Server no se probó porque el proyecto actual usa SQLite.
 
 ## Propósito y alcance
