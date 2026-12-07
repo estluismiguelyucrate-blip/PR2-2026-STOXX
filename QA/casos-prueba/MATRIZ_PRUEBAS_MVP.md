@@ -38,6 +38,8 @@ Se incorporó un proyecto de pruebas de integración en `tests/Stoxx.Web.Tests/`
 
 **Estado de ejecución:** el flujo del commit `f84e1d5` falló (3 de 5 pruebas) porque la configuración inicial de administrador respondió 409 en vez de 200. Se corrigió el aislamiento de la base temporal por fábrica de prueba. En el commit `32bed0c`, GitHub Actions compiló sin advertencias ni errores y aprobó las 5 pruebas automáticas. Ver [E-07 — CI](../evidencias/E-07-github-actions-2026-10-20.md). Las pruebas manuales de venta, compras, caja, reportes y persistencia en Render siguen requiriendo ejecución y evidencias reales.
 
+**Reejecución local:** el 6 de diciembre de 2026 se ejecutó la suite Release desde un clon limpio y pasaron 5 de 5 pruebas (0 fallidas, 0 omitidas). Ver [E-08 — ejecución local](../evidencias/E-08-pruebas-automatizadas-2026-12-06.md). Esta reejecución automatizada no cambia los estados manuales TC-02 a TC-13.
+
 ## Registro de ejecución
 
 Copiar este bloque por cada prueba ejecutada:
