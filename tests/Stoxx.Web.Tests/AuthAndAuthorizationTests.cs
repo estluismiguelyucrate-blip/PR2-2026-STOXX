@@ -1,7 +1,13 @@
 using System.Net;
 using System.Net.Http.Json;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Stoxx.Web.Data;
 using Xunit;
 
 [assembly: CollectionBehavior(DisableTestParallelization = true)]
@@ -180,9 +186,16 @@ public sealed class AuthAndAuthorizationTests
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
             builder.UseEnvironment("Development");
-            // Use the WebHost setting provider so each factory gets its own SQLite file.
-            // This prevents users created by one test leaking into the next test's database.
             builder.UseSetting("STOXX_DATA_DIR", _dataDirectory);
+            builder.UseSetting("ConnectionStrings:DefaultConnection", "Server=localhost;Database=StoxxTests;Integrated Security=True;TrustServerCertificate=True");
+            builder.ConfigureTestServices(services =>
+            {
+                services.RemoveAll<IDbContextOptionsConfiguration<AppDbContext>>();
+                services.RemoveAll<DbContextOptions<AppDbContext>>();
+                services.RemoveAll<DbContextOptions>();
+                services.AddDbContext<AppDbContext>(options =>
+                    options.UseSqlite($"Data Source={Path.Combine(_dataDirectory, "stoxx-tests.db")}"));
+            });
         }
 
         protected override void Dispose(bool disposing)
