@@ -6,8 +6,8 @@ Aplicación web académica para registrar ventas, controlar inventario y consult
 
 - **Proyecto:** PR2-2026-STOXX.
 - **Tipo:** MVP académico en desarrollo y validación.
-- **Aplicación publicada:** [stocks-con-3x.onrender.com](https://stocks-con-3x.onrender.com/). La disponibilidad y la configuración de la cuenta administradora deben verificarse antes de cada demostración.
-- **Estado de calidad:** hay pruebas automatizadas y recorridos locales documentados; los casos manuales pendientes se mantienen como pendientes en la [matriz de QA](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md).
+- **Aplicación publicada:** [stocks-con-3x.onrender.com](https://stocks-con-3x.onrender.com/). La [nota rápida de acceso para la demostración](DEMO_STOXX.txt) permite compartir el enlace; la disponibilidad y la configuración de la cuenta administradora deben verificarse antes de cada demostración.
+- **Estado de calidad:** hay pruebas automatizadas y resultados de pruebas manuales en el clon local; consulta la [matriz de QA](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md) y el [registro de la ejecución manual del 6-12-2026](QA/evidencias/E-09-pruebas-manuales-2026-12-06.md). La conexión SQL Server no se probó porque el proyecto actual usa SQLite.
 
 ## Propósito y alcance
 
@@ -97,3 +97,9 @@ Lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de proponer cambios. Los cambios se
 ## Seguridad y licencia
 
 Consulta [SECURITY.md](SECURITY.md) para reportar vulnerabilidades. La licencia del proyecto todavía debe ser seleccionada y aprobada por el equipo; revisa [LICENSE](LICENSE) antes de reutilizar o distribuir el código.
+
+## Preparación RC1 y QA
+
+- [Notas de versión v1.0.0-rc.1](docs/RELEASE_NOTES_v1.0.0-rc.1.md) documentan dependencias, ejecución y estado real de validación.
+- Issue de seguimiento para los recorridos manuales pendientes: [QA RC1, TC-02 a TC-13](https://github.com/estluismiguelyucrate-blip/PR2-2026-STOXX/issues/2).
+- En el clon limpio, la suite automatizada se ejecutó en Release con **5 aprobadas, 0 fallidas y 0 omitidas**. La matriz manual mantiene sus 12 casos restantes pendientes de ejecución/evidencia.
