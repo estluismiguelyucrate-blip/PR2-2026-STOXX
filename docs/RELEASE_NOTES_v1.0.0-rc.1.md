@@ -2,14 +2,15 @@
 
 ## Alcance
 
-MVP web académico para catálogo e inventario, ventas en efectivo/QR, compras, caja y reportes diarios. ASP.NET Core 10, Blazor Server y SQLite.
+MVP web académico para catálogo e inventario, ventas en efectivo/QR, compras, caja y reportes diarios. ASP.NET Core 10, Blazor Server y SQL Server.
 
 ## Preparación
 
 - Requisito local: .NET 10 SDK.
 - Ejecutar: `dotnet run --project src/Stoxx.Web/Stoxx.Web.csproj --urls http://localhost:5080`.
 - Abrir `http://localhost:5080` y crear la primera cuenta administradora en una base vacía.
-- La aplicación crea SQLite al iniciar. Se puede aislar con `STOXX_DATA_DIR`; para demostración usar datos ficticios.
+- La aplicación usa SQL Server desde `ConnectionStrings:DefaultConnection` y crea las tablas al iniciar si la base está vacía. `STOXX_DATA_DIR` conserva las claves de protección de datos. Para demostración usar datos ficticios.
+- La conexión de Render requiere configurar `ConnectionStrings__DefaultConnection` como variable secreta con una instancia SQL Server disponible.
 - La URL de Render, configuración de administrador y disponibilidad deben confirmarse antes de presentar.
 
 ## Verificación efectuada

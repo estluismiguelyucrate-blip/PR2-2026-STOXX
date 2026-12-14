@@ -18,7 +18,7 @@ Los requisitos describen el comportamiento esperado para la aplicación web actu
 ## Requisitos no funcionales
 
 - **RNF-01 — Entorno reproducible:** un desarrollador con .NET SDK 10 debe poder restaurar, compilar, ejecutar y probar el sistema siguiendo el [manual local](manuales/instalacion-y-ejecucion.md).
-- **RNF-02 — Persistencia:** la aplicación usa SQLite; la ruta puede configurarse con `STOXX_DATA_DIR`.
+- **RNF-02 — Persistencia:** la aplicación usa SQL Server configurado por `ConnectionStrings:DefaultConnection`. `STOXX_DATA_DIR` almacena las claves de protección de datos, no los registros de negocio.
 - **RNF-03 — Protección de acceso:** contraseñas almacenadas como hash, cookie HttpOnly y restricciones de autorización definidas por rol. Esto documenta decisiones del código, no una certificación de seguridad.
 - **RNF-04 — Validación:** los cambios a `main` y las pull requests ejecutan la compilación y las pruebas automatizadas mediante GitHub Actions.
 - **RNF-05 — Privacidad de desarrollo:** usar datos ficticios y no versionar secretos, credenciales ni bases de datos con datos personales.

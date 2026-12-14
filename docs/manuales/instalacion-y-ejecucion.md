@@ -1,38 +1,61 @@
-# Manual de instalación y ejecución local
+# Manual técnico de instalación y ejecución
 
 ## Requisitos
 
-- Windows, macOS o Linux.
-- .NET SDK 10 instalado.
-- Acceso a Internet durante la primera restauración de paquetes NuGet.
+- .NET SDK 10.
+- Una instancia SQL Server accesible desde la máquina que ejecuta la aplicación (SQL Server Developer/Express, LocalDB u otra instancia compatible).
+- Acceso a NuGet en la primera restauración.
 
-SQLite se incorpora mediante el paquete del proyecto; no hace falta instalar un servidor de base de datos.
+La aplicación web usa Entity Framework Core con `Microsoft.EntityFrameworkCore.SqlServer`. No usa SQLite para su base de datos de negocio. Las pruebas automatizadas sí sustituyen SQL Server por SQLite para trabajar con una base desechable y aislada.
 
-Los días del resumen y de los reportes se calculan con la hora de Bolivia (UTC−4), sin depender de la zona horaria configurada en el servidor.
+## Crear una base local
 
-## Iniciar la aplicación
+En SSMS o `sqlcmd`, ejecuta el script [sqlserver/01-create-database.sql](../../sqlserver/01-create-database.sql) con una cuenta autorizada para crear bases. El nombre predeterminado es `Stoxx`; el script solo prepara la base vacía. Al iniciar por primera vez, la aplicación crea sus tablas mediante `EnsureCreated`.
 
-Desde la raíz del repositorio:
+Ejemplos de cadena de conexión (usa solo el que corresponda a tu instancia):
+
+```text
+Server=.\SQLEXPRESS;Database=Stoxx;Trusted_Connection=True;TrustServerCertificate=True
+Server=(localdb)\MSSQLLocalDB;Database=Stoxx;Trusted_Connection=True;TrustServerCertificate=True
+```
+
+La autenticación integrada depende de la cuenta de Windows que ejecute la aplicación y de los permisos que tenga en SQL Server. Para SQL Authentication, usa un usuario de aplicación con permisos mínimos y no pongas su contraseña en archivos versionados.
+
+## Ejecutar localmente
+
+Desde la raíz del repositorio, restaura y configura la cadena en la sesión actual de PowerShell:
 
 ```powershell
 dotnet restore src/Stoxx.Web/Stoxx.Web.csproj
+$env:ConnectionStrings__DefaultConnection = "Server=.\SQLEXPRESS;Database=Stoxx;Trusted_Connection=True;TrustServerCertificate=True"
 dotnet run --project src/Stoxx.Web/Stoxx.Web.csproj --urls http://localhost:5080
 ```
 
-Abre `http://localhost:5080`. En una base nueva, la pantalla permite configurar el primer administrador. Completa este paso solo en un entorno que controles, con una contraseña de prueba segura; no guardes la contraseña en el repositorio ni en capturas.
+Abre `http://localhost:5080`. En una base vacía, crea la primera cuenta administradora con datos de prueba. No uses credenciales reales en demostraciones ni las captures en evidencias.
 
-## Datos locales
+La aplicación se detiene al iniciar si falta `ConnectionStrings__DefaultConnection`. `STOXX_DATA_DIR` no configura la base SQL: guarda las claves persistentes de ASP.NET Data Protection. En local, si no se especifica, estas claves se guardan bajo `data/` en el directorio de contenido.
 
-Por defecto, la aplicación crea `src/Stoxx.Web/data/stoxx.db` y `src/Stoxx.Web/data/keys/`. Para cambiar la ubicación, establece `STOXX_DATA_DIR` en la sesión antes de iniciar el proceso. Trata la carpeta como información privada y no la subas a Git.
+## Configurar Render
 
-## Ejecutar las pruebas
+El servicio descrito en `render.yaml` declara `ConnectionStrings__DefaultConnection` como secreto externo (`sync: false`). En el panel de Render se debe asignar ese valor a una instancia SQL Server accesible desde el servicio. Render no proporciona por sí mismo una instancia SQL Server con esta configuración. Sin la variable válida y conectividad de red, la aplicación no puede iniciar.
+
+El disco montado en `/var/data` conserva las claves Data Protection indicadas por `STOXX_DATA_DIR`; no contiene la base de negocio. Confirma la disponibilidad, cadena, reglas de red, persistencia y restauración de la instancia SQL Server de Render antes de la demostración. No subas secretos a GitHub.
+
+## Esquema y cambios
+
+El arranque ejecuta `EnsureCreatedAsync`, que crea el esquema cuando la base aún no tiene tablas. No hay migraciones EF Core en el repositorio. `EnsureCreated` no actualiza un esquema existente; para cambios futuros que deban conservar datos, incorpora migraciones versionadas y aplícalas con un procedimiento controlado.
+
+## Ejecutar pruebas
 
 ```powershell
 dotnet test tests/Stoxx.Web.Tests/Stoxx.Web.Tests.csproj --configuration Release
 ```
 
-Las pruebas manuales de operaciones se describen en la [matriz de QA](../../QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md). Registra el resultado real y guarda evidencia anonimizada de acuerdo con las [reglas de evidencias](../../QA/evidencias/README.md).
+Las pruebas reemplazan `AppDbContext` por SQLite temporal. Comprueban comportamiento de endpoints sin requerir SQL Server, por lo que un resultado verde no sustituye una prueba de integración con SQL Server.
 
-## Despliegue
+## Diagnóstico
 
-La raíz incluye `Dockerfile` y `render.yaml` para Render. El servicio requiere que la configuración de disco de Render conserve la ruta `STOXX_DATA_DIR=/var/data`; verifica la disponibilidad y persistencia de producción por separado. No realices la configuración inicial con credenciales reales en un entorno compartido para una demostración.
+- **Falta la cadena de conexión:** define `ConnectionStrings__DefaultConnection` antes de arrancar.
+- **No conecta:** verifica nombre de host/instancia, puerto, firewall, credenciales, permisos y cifrado del servidor.
+- **Login failed:** confirma que el modo de autenticación habilitado coincide con la cadena y que la cuenta tiene acceso a `Stoxx`.
+- **Cambiaste entidades pero las tablas no cambian:** `EnsureCreated` no migra bases existentes. Respaldar y aplicar una estrategia de migraciones antes de actualizar el esquema.

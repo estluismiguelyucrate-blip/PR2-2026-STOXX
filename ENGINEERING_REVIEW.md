@@ -5,6 +5,8 @@
 **Fecha:** 30 de noviembre de 2026  
 **Modalidad:** Individual y grupal
 
+> **Nota de vigencia:** este documento es una revisión histórica fechada el 30-11-2026. Describe el estado anterior al commit `e34e472` del 13-12-2026. Las menciones a SQLite y la conclusión de que SQL Server no está implementado ya no describen el código actual. Para el estado vigente, consulta [arquitectura](docs/arquitectura.md), [manual SQL Server](docs/manuales/instalacion-y-ejecucion.md) y [lista Hito 5](docs/entrega-hito-5.md).
+
 Preparé esta revisión mirando el código y la documentación que están en la rama `main` de STOXX. El README registra a Luis Miguel Yucra Terrazas, Magdiel Siomn Grandidier Alegria y Heydam Matias Cespedes Hurtado como integrantes. El contenido sirve como base para la revisión del equipo; no significa que el equipo ya haya aprobado la solicitud de infraestructura.
 
 ## Misión 01 - Technical Assessment

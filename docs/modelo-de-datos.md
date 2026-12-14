@@ -1,6 +1,6 @@
 # Modelo de datos
 
-El esquema refleja las entidades de `src/Stoxx.Web/Data/Entities.cs` y las reglas configuradas en `AppDbContext.cs`. Los importes se configuran con precisión de dos decimales. El diagrama muestra asociaciones observadas en el código.
+El esquema refleja las entidades de `src/Stoxx.Web/Data/Entities.cs` y las reglas configuradas en `AppDbContext.cs`. La aplicación web actual usa SQL Server. Los importes se configuran con precisión de dos decimales. El diagrama muestra asociaciones observadas en el código.
 
 ## Entidades
 
@@ -20,5 +20,7 @@ El esquema refleja las entidades de `src/Stoxx.Web/Data/Entities.cs` y las regla
 - Los detalles de venta y las compras mantienen referencias a sus productos; las ventas también refieren a una sesión de caja y las compras a un proveedor.
 - Las relaciones históricas restringen la eliminación física de productos, sesiones o proveedores referidos.
 - No se encontraron archivos de migración; el código inicializa el esquema con `EnsureCreated`.
+
+Las pruebas automatizadas usan SQLite como proveedor aislado de prueba y sustituyen la configuración productiva durante el test. No hay una prueba automatizada de integración que confirme una conexión real a SQL Server.
 
 Consulta el [diagrama entidad-relación](diagramas/modelo-de-datos.md). Este documento no sustituye una inspección de la base de datos de producción.

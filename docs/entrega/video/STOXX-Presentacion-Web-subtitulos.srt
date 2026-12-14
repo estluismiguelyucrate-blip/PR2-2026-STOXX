@@ -1,0 +1,211 @@
+1
+00:00:00,420 --> 00:00:07,139
+En pequeños comercios, llevar las ventas y las existencias por separado puede causar errores y dificultar la revisión
+
+2
+00:00:07,179 --> 00:00:07,890
+del día.
+
+3
+00:00:07,930 --> 00:00:10,894
+STOXX reúne esas tareas en una aplicación web.
+
+4
+00:00:10,934 --> 00:00:16,527
+En este recorrido veremos el resumen, los productos, una venta de demostración, una compra recibida,
+
+5
+00:00:16,566 --> 00:00:19,155
+el cierre de caja y los reportes.
+
+6
+00:00:19,475 --> 00:00:21,599
+El primer paso es iniciar sesión.
+
+7
+00:00:21,639 --> 00:00:27,729
+Cada usuario entra con su cuenta y el sistema organiza el trabajo según los permisos asignados: administración,
+
+8
+00:00:27,769 --> 00:00:28,810
+caja o inventario.
+
+9
+00:00:28,850 --> 00:00:33,498
+En el resumen del día se puede revisar si la caja está abierta,
+
+10
+00:00:33,538 --> 00:00:36,383
+cuánto se vendió y qué productos necesitan atención.
+
+11
+00:00:36,423 --> 00:00:40,710
+Este panel sirve como punto de partida para decidir qué tarea realizar.
+
+12
+00:00:41,030 --> 00:00:44,510
+En productos se consulta el catálogo que usa la tienda.
+
+13
+00:00:44,550 --> 00:00:50,142
+Cada fila permite reconocer el artículo por su código y nombre, y revisar su categoría, costo,
+
+14
+00:00:50,182 --> 00:00:51,902
+precio de venta y existencias.
+
+15
+00:00:51,942 --> 00:00:55,773
+El stock mínimo ayuda a detectar con anticipación cuándo conviene reponer.
+
+16
+00:00:55,813 --> 00:01:02,109
+Mantener estos datos en un solo lugar permite que la caja y las compras trabajen con la misma
+
+17
+00:01:02,149 --> 00:01:03,165
+información del producto.
+
+18
+00:01:03,485 --> 00:01:07,570
+Para registrar una venta, primero debe existir una sesión de caja abierta.
+
+19
+00:01:07,610 --> 00:01:12,039
+El cajero busca cada producto en el catálogo y lo agrega al detalle.
+
+20
+00:01:12,079 --> 00:01:16,851
+Puede incluir varias unidades y comprobar que los artículos y las cantidades sean correctos.
+
+21
+00:01:16,891 --> 00:01:21,320
+Antes de confirmar, la pantalla reúne los productos seleccionados y calcula el total.
+
+22
+00:01:21,360 --> 00:01:25,445
+Así se puede revisar el pedido con el cliente antes de guardarlo.
+
+23
+00:01:25,765 --> 00:01:29,410
+En esta demostración se agrega café y arroz a la venta.
+
+24
+00:01:29,450 --> 00:01:32,425
+La pantalla muestra el detalle y el total calculado.
+
+25
+00:01:32,465 --> 00:01:37,785
+El cajero selecciona la forma de pago disponible, como efectivo o QR, y confirma la operación.
+
+26
+00:01:37,825 --> 00:01:43,145
+Si la información es correcta, el sistema registra la venta y devuelve un mensaje de confirmación.
+
+27
+00:01:43,185 --> 00:01:49,175
+La misma secuencia se puede repetir para la siguiente atención, siempre desde la página de registro de ventas.
+
+28
+00:01:49,495 --> 00:01:53,769
+Después de confirmar, la venta queda asociada a la caja que está abierta.
+
+29
+00:01:53,809 --> 00:01:57,752
+Se conserva el monto total, quién atendió y qué artículos se vendieron.
+
+30
+00:01:57,792 --> 00:02:01,403
+El sistema también descuenta del inventario la cantidad de cada producto.
+
+31
+00:02:01,443 --> 00:02:07,377
+Por eso una venta no queda aislada: el cambio en las existencias se refleja en los módulos que
+
+32
+00:02:07,417 --> 00:02:08,372
+consultan el catálogo.
+
+33
+00:02:08,412 --> 00:02:12,355
+Esta relación ayuda a evitar vender unidades que ya no están disponibles.
+
+34
+00:02:12,675 --> 00:02:18,507
+Cuando llega mercadería, el módulo de compras permite elegir un proveedor y los productos que se recibieron.
+
+35
+00:02:18,547 --> 00:02:23,687
+Se registra la cantidad y el costo unitario para conservar el antecedente de la compra.
+
+36
+00:02:23,727 --> 00:02:27,487
+Al guardar una recepción, el inventario aumenta según las unidades ingresadas.
+
+37
+00:02:27,527 --> 00:02:33,703
+Así la reposición queda conectada con el producto y con el proveedor, y la tienda puede revisar qué
+
+38
+00:02:33,743 --> 00:02:35,085
+se compró y cuándo.
+
+39
+00:02:35,405 --> 00:02:41,491
+Al terminar el turno, el usuario revisa el resumen de caja e ingresa el dinero que contó físicamente.
+
+40
+00:02:41,531 --> 00:02:46,937
+STOXX calcula el efectivo esperado usando el monto de apertura y las ventas en efectivo registradas.
+
+41
+00:02:46,977 --> 00:02:50,341
+Luego muestra la diferencia entre lo esperado y lo contado.
+
+42
+00:02:50,381 --> 00:02:54,765
+En este ejemplo se ve un faltante de cuatro bolivianos con cincuenta centavos.
+
+43
+00:02:54,805 --> 00:02:59,190
+El resultado ayuda a revisar el cierre con un valor concreto y trazable.
+
+44
+00:02:59,510 --> 00:03:03,459
+En reportes se consulta la actividad del día desde una vista consolidada.
+
+45
+00:03:03,499 --> 00:03:09,443
+El usuario puede revisar el total de ventas, separar los pagos por su forma y comparar los resultados
+
+46
+00:03:09,483 --> 00:03:10,773
+con la caja cerrada.
+
+47
+00:03:10,813 --> 00:03:16,756
+El sistema también presenta una estimación de ganancia bruta a partir de los costos y precios guardados para
+
+48
+00:03:16,796 --> 00:03:17,754
+los productos vendidos.
+
+49
+00:03:17,794 --> 00:03:23,738
+Es un dato de apoyo para el seguimiento del comercio; no reemplaza una contabilidad formal ni un registro
+
+50
+00:03:23,778 --> 00:03:24,070
+tributario.
+
+51
+00:03:24,390 --> 00:03:30,644
+Al reunir catálogo, ventas, compras, caja y reportes, STOXX evita duplicar registros y facilita seguir la jornada.
+
+52
+00:03:30,684 --> 00:03:36,197
+Después de confirmar una venta, el stock se actualiza y el cierre reúne los pagos.
+
+53
+00:03:36,237 --> 00:03:41,750
+La tienda obtiene una vista más ordenada de su operación desde una misma aplicación web.
