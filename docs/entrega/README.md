@@ -60,10 +60,10 @@ Las clases de entidad y el contexto están en `src/Stoxx.Web/Data/Entities.cs` y
 
 ## SQL Server y ejecución local
 
-La aplicación web registra `UseSqlServer` en `src/Stoxx.Web/Program.cs` y obtiene `ConnectionStrings:DefaultConnection` de la configuración. Para una instancia local de SQL Server Express, configura en PowerShell una cadena como:
+La aplicación web registra `UseSqlServer` en `src/Stoxx.Web/Program.cs`. El perfil Development ya apunta a `.\SQLEXPRESS`, base `Stoxx`, desde `src/Stoxx.Web/appsettings.Development.json`. Si necesitas otra instancia, puedes sustituirla con una variable de entorno:
 
 ```powershell
-$env:ConnectionStrings__DefaultConnection = "Server=.\SQLEXPRESS;Database=Stoxx;Trusted_Connection=True;TrustServerCertificate=True"
+$env:ConnectionStrings__DefaultConnection = "Server=MI_INSTANCIA;Database=Stoxx;Trusted_Connection=True;TrustServerCertificate=True"
 dotnet run --project src/Stoxx.Web/Stoxx.Web.csproj --urls http://localhost:5080
 ```
 

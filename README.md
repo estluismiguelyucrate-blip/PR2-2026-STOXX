@@ -42,7 +42,7 @@ El detalle de responsabilidades está en [documentación del equipo](docs/equipo
 - SQL Server mediante Entity Framework Core 10 y el proveedor `Microsoft.EntityFrameworkCore.SqlServer`.
 - Docker para la publicación configurada en Render.
 
-El repositorio contiene un ejecutable web ASP.NET Core y un proyecto de pruebas; no contiene una aplicación C# de consola independiente. La versión local se ejecuta desde el mismo proyecto web con SQL Server Express/LocalDB, y Render debe apuntar a una instancia SQL Server accesible.
+El repositorio contiene un ejecutable web ASP.NET Core y un proyecto de pruebas; no contiene una aplicación C# de consola independiente. En el perfil de desarrollo de Visual Studio, la aplicación usa por defecto `.\SQLEXPRESS` y la base `Stoxx`; Render debe apuntar a una instancia SQL Server accesible.
 
 Para ejecutar localmente necesitas una instancia SQL Server y una cadena de conexión. Consulta el [manual técnico de instalación](docs/manuales/instalacion-y-ejecucion.md). En el primer inicio, Entity Framework Core crea las tablas con `EnsureCreated` si la base está vacía.
 
@@ -56,7 +56,7 @@ Para ejecutar localmente necesitas una instancia SQL Server y una cadena de cone
    dotnet run --project src/Stoxx.Web/Stoxx.Web.csproj --urls http://localhost:5080
    ```
 
-4. Configura `ConnectionStrings__DefaultConnection` en tu entorno antes de iniciar el servidor. Para una instancia SQL Express predeterminada: `$env:ConnectionStrings__DefaultConnection = "Server=.\SQLEXPRESS;Database=Stoxx;Trusted_Connection=True;TrustServerCertificate=True"`.
+4. Con el perfil **Stoxx.Web** de Visual Studio o `dotnet run`, el entorno Development toma la conexión predeterminada de `src/Stoxx.Web/appsettings.Development.json`. Si usas otra instancia, define `ConnectionStrings__DefaultConnection` para sobrescribirla. No guardes secretos en ese archivo.
 5. Abre [http://localhost:5080](http://localhost:5080). En una base vacía, completa el flujo de configuración inicial de la cuenta administradora.
 
 `STOXX_DATA_DIR` guarda las claves de protección de datos; la base está en el servidor SQL configurado, no en ese directorio. No agregues contraseñas, cadenas de conexión ni datos reales al repositorio. Usa información ficticia para desarrollo y demostraciones.

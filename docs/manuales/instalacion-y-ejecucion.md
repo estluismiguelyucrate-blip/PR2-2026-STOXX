@@ -23,17 +23,18 @@ La autenticación integrada depende de la cuenta de Windows que ejecute la aplic
 
 ## Ejecutar localmente
 
-Desde la raíz del repositorio, restaura y configura la cadena en la sesión actual de PowerShell:
+El perfil Development usa `src/Stoxx.Web/appsettings.Development.json`, con conexión a SQL Server Express local (`.\SQLEXPRESS`) y base `Stoxx`. En Visual Studio selecciona el perfil `Stoxx.Web`; desde terminal ejecuta:
 
 ```powershell
 dotnet restore src/Stoxx.Web/Stoxx.Web.csproj
-$env:ConnectionStrings__DefaultConnection = "Server=.\SQLEXPRESS;Database=Stoxx;Trusted_Connection=True;TrustServerCertificate=True"
 dotnet run --project src/Stoxx.Web/Stoxx.Web.csproj --urls http://localhost:5080
 ```
 
+Si tu instancia o base tiene otro nombre, define `ConnectionStrings__DefaultConnection` como variable de entorno para sobrescribir el valor de Development. La configuración de producción de Render sigue usando su secreto separado.
+
 Abre `http://localhost:5080`. En una base vacía, crea la primera cuenta administradora con datos de prueba. No uses credenciales reales en demostraciones ni las captures en evidencias.
 
-La aplicación se detiene al iniciar si falta `ConnectionStrings__DefaultConnection`. `STOXX_DATA_DIR` no configura la base SQL: guarda las claves persistentes de ASP.NET Data Protection. En local, si no se especifica, estas claves se guardan bajo `data/` en el directorio de contenido.
+En Development ya se incluye una conexión local predeterminada; en otros entornos la aplicación se detiene al iniciar si falta `ConnectionStrings__DefaultConnection`. `STOXX_DATA_DIR` no configura la base SQL: guarda las claves persistentes de ASP.NET Data Protection. En local, si no se especifica, estas claves se guardan bajo `data/` en el directorio de contenido.
 
 ## Configurar Render
 
