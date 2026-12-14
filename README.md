@@ -53,6 +53,7 @@ Para ejecutar localmente necesitas una instancia SQL Server y una cadena de cone
 3. Ejecuta:
 
    ```powershell
+   dotnet build STOXX.sln --configuration Release
    dotnet run --project src/Stoxx.Web/Stoxx.Web.csproj --urls http://localhost:5080
    ```
 
