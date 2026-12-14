@@ -31,7 +31,7 @@ public static class ProductEndpoints
         
         app.MapPost("/api/products", async (ProductRequest request, AppDbContext db) =>
         {
-            var validation = ValidateProduct(request);
+            var validation = RequestValidation.ValidateProduct(request);
             if (validation is not null) return Results.BadRequest(new { message = validation });
             var code = request.Code.Trim();
             if (await db.Products.AnyAsync(x => x.Code == code)) return Results.Conflict(new { message = "Ya existe un producto con ese código." });
@@ -53,7 +53,7 @@ public static class ProductEndpoints
         
         app.MapPut("/api/products/{id:int}", async (int id, ProductRequest request, AppDbContext db) =>
         {
-            var validation = ValidateProduct(request);
+            var validation = RequestValidation.ValidateProduct(request);
             if (validation is not null) return Results.BadRequest(new { message = validation });
             var product = await db.Products.FindAsync(id);
             if (product is null) return Results.NotFound(new { message = "No se encontró el producto." });
