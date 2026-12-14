@@ -24,8 +24,7 @@ La presentación, documentación y enlace al video están disponibles desde el r
 - [Aplicación web](src/Stoxx.Web/).
 - [Manual de usuario](MANUAL_USUARIO.md) y [manual técnico](docs/manuales/instalacion-y-ejecucion.md).
 - [Arquitectura](docs/arquitectura.md), [modelo de datos](docs/modelo-de-datos.md) y [matriz QA](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md).
-- Los scripts bajo `sqlserver/` son material aparte para estudiar SQL Server; la aplicación de este repositorio usa SQLite.
 
 ## Estado técnico
 
-La aplicación web usa SQLite con Entity Framework Core. En local, el archivo predeterminado es `src/Stoxx.Web/data/stoxx.db`; en Render, está bajo `/var/data/stoxx.db` en el disco persistente. `EnsureCreated` crea el esquema, pero no inserta datos de ejemplo. Las pruebas automatizadas usan SQLite temporal. La evidencia E-10 de SQL Server registra una configuración anterior y no describe el proveedor actual.
+La aplicación web usa SQLite con Entity Framework Core. En local, el archivo predeterminado es `src/Stoxx.Web/data/stoxx.db`; en Render, está bajo `/var/data/stoxx.db` en el disco persistente. `EnsureCreated` crea el esquema, pero no inserta datos de ejemplo. Las pruebas automatizadas usan SQLite temporal.

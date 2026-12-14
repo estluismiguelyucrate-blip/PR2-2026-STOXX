@@ -24,7 +24,6 @@ Este directorio organiza los materiales de entrega, defensa y demostración del 
 | Documentación | README, manuales y documentación de arquitectura. | Instalación, ejecución, uso y estructura del sistema. |
 | Presentación y mercado | Presentación final, video y [costos y viabilidad](../presentacion/costos-y-viabilidad.md). | Producto, valor y costos sin atribuir servicios no implementados. |
 
-El material titulado Hito 5 SQL Server y los scripts de `sqlserver/` son recursos académicos del tema SQL Server; la aplicación web actual usa SQLite.
 
 ## Qué subir a Moodle
 
@@ -67,4 +66,4 @@ La aplicación usa `UseSqlite`. Localmente el archivo predeterminado es `src/Sto
 dotnet run --project src/Stoxx.Web/Stoxx.Web.csproj --urls http://localhost:5080
 ```
 
-La suite automatizada usa bases SQLite temporales. E-10 registra una comprobación histórica hecha con SQL Server y no describe el proveedor actual.
+La suite automatizada usa bases SQLite temporales.

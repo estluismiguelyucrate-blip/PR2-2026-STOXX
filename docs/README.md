@@ -20,7 +20,7 @@ Esta carpeta conserva los documentos existentes y señala el archivo fuente de c
 ## Material de presentación y fuentes
 
 - [Documento del proyecto actualizado](proyecto/Proyecto_Programa_Unido_con_Gantt_actualizado.pdf) y [fuente original](proyecto/Proyecto_Programa_Unido_con_Gantt.pdf).
-- [Material académico Hito 5 SQL Server](presentacion/Presentacion-Hito-5-SQLServer.pptx) (separado de la persistencia SQLite de la app), [presentación anterior](presentacion/Presentacion-actualizada-v2.pptx) y [fuente inicial](presentacion/Presentacion.pptx).
+- [Presentación final](entrega/presentacion/Presentacion-STOXX-Defensa-Final.pptx), [presentación anterior](presentacion/Presentacion-actualizada-v2.pptx) y [fuente inicial](presentacion/Presentacion.pptx).
 - [Costos y viabilidad para la defensa](presentacion/costos-y-viabilidad.md), con supuestos, partidas no cotizadas y fuentes de precios.
 - [Gantt editable](gantt/Diagrama_Gantt_tabla.xlsx) y [exportación PNG](gantt/Diagrama_Gantt.png).
 
