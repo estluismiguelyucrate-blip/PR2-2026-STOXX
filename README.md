@@ -7,7 +7,7 @@ Aplicación web académica para registrar ventas, controlar inventario y consult
 - **Proyecto:** PR2-2026-STOXX.
 - **Tipo:** MVP académico en desarrollo y validación.
 - **Aplicación publicada:** [stocks-con-3x.onrender.com](https://stocks-con-3x.onrender.com/). La [nota rápida de acceso para la demostración](DEMO_STOXX.txt) permite compartir el enlace; la disponibilidad y la configuración de la cuenta administradora deben verificarse antes de cada demostración.
-- **Estado de calidad:** hay pruebas automatizadas y resultados de pruebas manuales en el clon local; consulta la [matriz de QA](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md) y el [registro de la ejecución manual del 6-12-2026](QA/evidencias/E-09-pruebas-manuales-2026-12-06.md). La conexión SQL Server no se probó porque el proyecto actual usa SQLite.
+- **Estado de calidad:** hay pruebas automatizadas y resultados de pruebas manuales en el clon local; consulta la [matriz de QA](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md). Los registros QA antiguos corresponden a SQLite y no validan SQL Server.
 
 ## Propósito y alcance
 
@@ -31,16 +31,16 @@ El detalle de responsabilidades está en [documentación del equipo](docs/equipo
 - Apertura y cierre de caja, incluyendo efectivo esperado y diferencia.
 - Registro de proveedores y compras recibidas que aumentan el inventario.
 - Resumen diario, alertas de stock bajo y totales por forma de pago.
-- Persistencia en SQLite.
+- Persistencia en SQL Server mediante Entity Framework Core.
 
 ## Tecnologías y requisitos
 
 - C# y ASP.NET Core 10 con componentes Blazor Server.
 - .NET SDK 10 para desarrollo y pruebas.
-- SQLite mediante Entity Framework Core.
+- SQL Server mediante `Microsoft.EntityFrameworkCore.SqlServer`.
 - Docker para la publicación configurada en Render.
 
-No se necesita instalar SQLite por separado. En el primer inicio, la aplicación crea el directorio de datos y la base de datos.
+Se requiere una instancia SQL Server accesible y la cadena `ConnectionStrings:DefaultConnection`. La aplicación crea la base y el esquema si aún no existen.
 
 ## Ejecución local
 
