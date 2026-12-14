@@ -2,20 +2,115 @@
 
 Aplicación web académica para registrar ventas, controlar inventario y consultar cierres de caja de pequeños comercios.
 
-## Estado
+## Estado del proyecto
 
-- **Entrega en Moodle:** consulta [`PROGRAMACION.md`](PROGRAMACION.md) para compartir el enlace del repositorio y adjuntar el informe individual.
 - **Proyecto:** PR2-2026-STOXX.
 - **Tipo:** MVP académico en desarrollo y validación.
-- **Aplicación publicada:** [stocks-con-3x.onrender.com](https://stocks-con-3x.onrender.com/). La [nota rápida de acceso para la demostración](DEMO_STOXX.txt) permite compartir el enlace; la disponibilidad y la configuración de la cuenta administradora deben verificarse antes de cada demostración.
-- **Base de datos:** la aplicación web usa SQLite mediante Entity Framework Core. Localmente crea `src/Stoxx.Web/data/stoxx.db`; en Render usa el disco persistente montado en `/var/data`.
-- **Estado de calidad:** los recorridos manuales históricos están descritos en la [matriz de QA](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md).
+- **Aplicación publicada:** [stocks-con-3x.onrender.com](https://stocks-con-3x.onrender.com/). Verifica su disponibilidad y la configuración de la cuenta administradora antes de una demostración.
+- **Base de datos actual:** SQLite mediante Entity Framework Core. Localmente se utiliza `stoxx.db` dentro del directorio de datos configurado; en Render se usa el disco persistente montado en `/var/data`.
+- **Calidad:** consulta la [matriz de QA](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md) y las [evidencias](QA/evidencias/README.md). Distingue siempre las pruebas históricas de las ejecutadas sobre el commit actual.
 
 ## Propósito y alcance
 
-STOXX reúne el catálogo, ventas, inventario, compras, caja y reportes diarios para reducir errores al registrar operaciones de un pequeño comercio. Está dirigido a administradores, cajeros y responsables de inventario. El MVP no valida pagos QR con un banco, no emite facturas fiscales y no integra sistemas contables externos.
+STOXX reúne el catálogo, ventas, inventario, compras, caja y reportes diarios para reducir errores al registrar operaciones de un pequeño comercio. Está dirigido a administradores, cajeros y responsables de inventario.
 
-Las [metas, usuarios, límites y criterios de aceptación](docs/proyecto/ALCANCE_OBJETIVOS_CRITERIOS.md) y los [requisitos verificables](docs/requisitos.md) describen el alcance acordado para revisión del equipo.
+El MVP no valida pagos QR con un banco, no emite facturas fiscales y no integra sistemas contables externos. El alcance y los criterios de aceptación se encuentran en [documentación del proyecto](docs/proyecto/ALCANCE_OBJETIVOS_CRITERIOS.md).
+
+## Funcionalidades principales
+
+- Configuración de la primera cuenta administradora, inicio de sesión y roles.
+- Catálogo de productos, precios, existencias y stock mínimo.
+- Registro de ventas en efectivo o QR con control de stock.
+- Apertura y cierre de caja.
+- Registro de proveedores y compras recibidas.
+- Resumen diario y alertas de stock bajo.
+- Persistencia local mediante SQLite.
+
+## Tecnologías
+
+- C# y ASP.NET Core 10.
+- Componentes Blazor Server.
+- Entity Framework Core 10 con SQLite.
+- xUnit para pruebas automatizadas.
+- Docker y Render para despliegue.
+
+Para desarrollar necesitas .NET SDK 10. No hace falta instalar un servidor de base de datos para la configuración SQLite actual.
+
+## Requisitos previos
+
+- .NET SDK 10.
+- Git para clonar el repositorio.
+- Docker solo si deseas construir o ejecutar el contenedor.
+
+## Ejecución local
+
+1. Clona el repositorio y abre una terminal en su raíz.
+2. Restaura y compila la solución:
+
+   ```powershell
+   dotnet restore STOXX.sln
+   dotnet build STOXX.sln --configuration Release
+   ```
+
+3. Inicia la aplicación:
+
+   ```powershell
+   dotnet run --project src/Stoxx.Web/Stoxx.Web.csproj --urls http://localhost:5080
+   ```
+
+4. Abre [http://localhost:5080](http://localhost:5080).
+5. Si la base está vacía, completa el flujo de configuración inicial de la cuenta administradora.
+
+La variable `STOXX_DATA_DIR` permite indicar dónde guardar la base SQLite y las claves de Data Protection. No agregues contraseñas ni bases con datos personales al repositorio. Usa información ficticia para desarrollo y demostraciones.
+
+Consulta el [manual de instalación y ejecución](docs/manuales/instalacion-y-ejecucion.md) para más detalles.
+
+## Pruebas automatizadas
+
+Desde la raíz del repositorio:
+
+```powershell
+dotnet test tests/Stoxx.Web.Tests/Stoxx.Web.Tests.csproj --configuration Release
+```
+
+La suite también se ejecuta en GitHub Actions mediante `.github/workflows/dotnet-ci.yml`. Revisa el resultado de la ejecución asociada al commit que deseas validar; no supongas que una ejecución anterior representa el estado actual.
+
+## Estructura del repositorio
+
+```text
+.
+├── .github/                  # CI, plantillas y propiedad de código
+├── docs/                     # Arquitectura, requisitos, manuales y entregables
+├── equipo/                   # Registro del equipo y responsabilidades
+├── QA/                       # Casos de prueba y evidencias
+├── resources/                # Recursos del proyecto
+├── src/
+│   └── Stoxx.Web/             # Aplicación ASP.NET Core y Blazor
+│       ├── Components/        # Interfaz Blazor
+│       ├── Contracts/         # Contratos de solicitudes
+│       ├── Data/              # Entidades y AppDbContext
+│       └── wwwroot/           # CSS, JavaScript y archivos estáticos
+├── tests/
+│   └── Stoxx.Web.Tests/       # Pruebas automatizadas
+├── Dockerfile                 # Construcción de la imagen
+├── render.yaml                # Configuración de Render
+└── STOXX.sln                  # Solución .NET
+```
+
+La descripción detallada de cada carpeta está en la [guía de estructura y mejoras](docs/guia-estructura-y-mejoras.md).
+
+## Documentación principal
+
+- [Índice de documentación](docs/README.md).
+- [Arquitectura actual](docs/arquitectura.md).
+- [Guía de estructura, mantenimiento y mejoras](docs/guia-estructura-y-mejoras.md).
+- [Modelo de datos](docs/modelo-de-datos.md).
+- [Manual de instalación y ejecución](docs/manuales/instalacion-y-ejecucion.md).
+- [Requisitos del MVP](docs/requisitos.md).
+- [Matriz de pruebas](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md).
+- [Evidencias de QA](QA/evidencias/README.md).
+- [Entrega Demo Day](docs/entrega/README.md).
+- [Lista de entrega del Hito 5](docs/entrega-hito-5.md).
 
 ## Equipo
 
@@ -23,92 +118,20 @@ Las [metas, usuarios, límites y criterios de aceptación](docs/proyecto/ALCANCE
 - **Magdiel Siomn Grandidier Alegria:** QA y documentación.
 - **Heydam Matias Cespedes Hurtado:** análisis y base de datos.
 
-El detalle de responsabilidades está en [documentación del equipo](docs/equipo/integrantes-y-roles.md).
-
-## Funcionalidades principales
-
-- Configuración de la primera cuenta administradora, inicio de sesión y roles.
-- Catálogo de productos, precios, existencias y stock mínimo.
-- Registro de ventas en efectivo o QR con control de stock.
-- Apertura y cierre de caja, incluyendo efectivo esperado y diferencia.
-- Registro de proveedores y compras recibidas que aumentan el inventario.
-- Resumen diario, alertas de stock bajo y totales por forma de pago.
-- Persistencia en SQLite.
-
-## Tecnologías y requisitos
-
-- C# y ASP.NET Core 10 con componentes Blazor Server.
-- .NET SDK 10 para desarrollo y pruebas.
-- SQLite mediante Entity Framework Core 10 y el proveedor `Microsoft.EntityFrameworkCore.Sqlite`.
-- Docker para la publicación configurada en Render.
-
-El repositorio contiene una aplicación web ASP.NET Core y un proyecto de pruebas; no contiene una aplicación C# de consola independiente. SQLite persiste en `data/stoxx.db` bajo el directorio de datos configurado.
-
-Para ejecutar localmente necesitas .NET SDK 10; no hace falta instalar un servidor de base de datos. Consulta el [manual técnico de instalación](docs/manuales/instalacion-y-ejecucion.md). En el primer inicio, Entity Framework Core crea las tablas con `EnsureCreated` si el archivo de base aún no existe.
-
-## Ejecución local
-
-1. Instala el [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
-2. Clona el repositorio y abre una terminal en su raíz.
-3. Ejecuta:
-
-   ```powershell
-   dotnet build STOXX.sln --configuration Release
-   dotnet run --project src/Stoxx.Web/Stoxx.Web.csproj --urls http://localhost:5080
-   ```
-
-4. La aplicación crea automáticamente la base `data/stoxx.db` bajo su directorio de datos. En Render, `STOXX_DATA_DIR=/var/data` apunta al disco persistente.
-5. Abre [http://localhost:5080](http://localhost:5080). En una base vacía, completa el flujo de configuración inicial de la cuenta administradora.
-
-`STOXX_DATA_DIR` indica dónde guardar la base SQLite y las claves de protección de datos. No agregues contraseñas ni bases con datos personales al repositorio. Usa información ficticia para desarrollo y demostraciones.
-
-### Pruebas
-
-Ejecuta la suite de pruebas automatizadas desde la raíz:
-
-```powershell
-dotnet test tests/Stoxx.Web.Tests/Stoxx.Web.Tests.csproj --configuration Release
-```
-
-La matriz de [pruebas manuales](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md) indica cómo registrar fecha, entorno, responsable, versión y evidencia. No marques como aprobada una prueba que no se haya ejecutado.
-
-## Documentación
-
-- [Entrega Demo Day](docs/entrega/README.md): presentación final, video narrado, subtítulos, guion para la demostración, resumen de tablas principales e informe individual para Moodle.
-- [Índice de documentación](docs/README.md): guía de ubicación de alcance, requisitos, arquitectura, datos, planificación, diagramas, manuales y equipo.
-- [Arquitectura](docs/arquitectura.md), [modelo de datos](docs/modelo-de-datos.md) y [manual de ejecución local](docs/manuales/instalacion-y-ejecucion.md).
-- [Lista de entrega del Hito 5](docs/entrega-hito-5.md).
-- [Informe individual de aportes verificables](docs/equipo/aportes-individuales-luis-miguel.md).
-- [Criterios de cierre y madurez](docs/proyecto/PLAN_CIERRE_MADUREZ.md).
-- [Planificación y cronograma de cierre](docs/planificacion/CRONOGRAMA_MADUREZ.md) y [seguimiento del Gantt](docs/gantt/seguimiento.md).
-- [Responsabilidades y riesgos](docs/gestion/RIESGOS_Y_RESPONSABILIDADES.md).
-- [Matriz de pruebas](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md) y [cómo guardar evidencias](QA/evidencias/README.md).
-- [Documento del proyecto](docs/proyecto/Proyecto_Programa_Unido_con_Gantt_actualizado.pdf), [presentación final STOXX](docs/entrega/presentacion/Presentacion-STOXX-Defensa-Final.pptx), [video](docs/entrega/video/STOXX-Presentacion-Web.mp4) y [Gantt editable](docs/gantt/Diagrama_Gantt_tabla.xlsx). Consulta la nota sobre discrepancias técnicas en el [plan de cierre](docs/proyecto/PLAN_CIERRE_MADUREZ.md).
-
-## Estructura del repositorio
-
-```text
-.
-├── .github/                 # CI, plantillas y propiedad de código
-├── docs/                    # Documentación del producto, arquitectura y equipo
-├── equipo/                  # Registro fuente de integrantes y responsabilidades
-├── QA/                      # Casos de prueba y evidencias reales
-├── src/Stoxx.Web/           # Aplicación ASP.NET Core
-├── tests/Stoxx.Web.Tests/   # Pruebas automatizadas
-├── Dockerfile               # Imagen para despliegue
-└── render.yaml              # Configuración de Render
-```
+Consulta [integrantes y roles](docs/equipo/integrantes-y-roles.md) para el detalle de responsabilidades.
 
 ## Contribución
 
-Lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de proponer cambios. Los cambios se revisan mediante pull request; el flujo de integración continua compila y ejecuta la suite de pruebas para cambios dirigidos a `main`.
+Lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de proponer cambios. Los cambios deben revisarse mediante pull request. La integración continua compila y ejecuta las pruebas para cambios dirigidos a `main`.
 
 ## Seguridad y licencia
 
-Consulta [SECURITY.md](SECURITY.md) para reportar vulnerabilidades. La licencia del proyecto todavía debe ser seleccionada y aprobada por el equipo; revisa [LICENSE](LICENSE) antes de reutilizar o distribuir el código.
+Consulta [SECURITY.md](SECURITY.md) para reportar vulnerabilidades. Revisa el archivo [LICENSE](LICENSE) antes de reutilizar o distribuir el código; el estado de la licencia debe ser confirmado por el equipo.
 
-## Preparación RC1 y QA
+## Notas de versión y validación
 
-- [Notas de versión v1.0.0-rc.1](docs/RELEASE_NOTES_v1.0.0-rc.1.md) documentan dependencias, ejecución y estado real de validación.
-- Issue de seguimiento para los recorridos manuales pendientes: [QA RC1, TC-02 a TC-13](https://github.com/estluismiguelyucrate-blip/PR2-2026-STOXX/issues/2).
-- En el clon limpio, la suite automatizada se ejecutó en Release con **5 aprobadas, 0 fallidas y 0 omitidas**. La matriz manual mantiene sus 12 casos restantes pendientes de ejecución/evidencia.
+- [Notas de versión RC1](docs/RELEASE_NOTES_v1.0.0-rc.1.md).
+- [Plan de cierre y madurez](docs/proyecto/PLAN_CIERRE_MADUREZ.md).
+- [Seguimiento del Hito 5](docs/entrega-hito-5.md).
+
+Los documentos y evidencias con fechas anteriores se conservan como historial. Si describen tecnologías o resultados distintos de la versión actual, utiliza el código de la rama y el commit correspondiente como referencia y actualiza la documentación cuando se vuelva a ejecutar la validación.
