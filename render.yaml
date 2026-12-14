@@ -8,8 +8,6 @@ services:
     envVars:
       - key: STOXX_DATA_DIR
         value: /var/data
-      - key: ConnectionStrings__DefaultConnection
-        sync: false
     disk:
       name: stoxx-data
       mountPath: /var/data

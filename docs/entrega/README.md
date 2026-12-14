@@ -1,74 +1,70 @@
 # Entrega Demo Day — STOXX
 
-Esta carpeta reúne los archivos finales para presentar y entregar STOXX. El repositorio oficial incluye el código fuente, la documentación técnica, la presentación, el video de demostración y el informe individual solicitado.
+Este directorio organiza los materiales de entrega, defensa y demostración del sistema web STOXX.
 
-## Entregables
+## Archivos para entregar
 
 | Elemento | Archivo | Uso |
 |---|---|---|
-| Presentación de defensa | [Presentacion-STOXX-Defensa-Final.pptx](presentacion/Presentacion-STOXX-Defensa-Final.pptx) | Exponer el propósito, los módulos web, el flujo de venta y la conexión del proyecto con SQL Server. |
-| Video de demostración web | [STOXX-Presentacion-Web.mp4](video/STOXX-Presentacion-Web.mp4) | Recorrido narrado de la funcionalidad web. Duración: 3 min 43 s. |
-| Subtítulos | [STOXX-Presentacion-Web-subtitulos.srt](video/STOXX-Presentacion-Web-subtitulos.srt) | Archivo accesible que acompaña el video. |
-| Aportes individuales | [Informe PDF para adjuntar](informe/Informe-aportes-individuales-Luis-Miguel.pdf) y [fuente Markdown](informe/aportes-individuales-luis-miguel.md) | Informe personal de Luis Miguel Yucra Terrazas con enlaces a contribuciones rastreables en Git. |
-| Código del producto | [src/Stoxx.Web](../../src/Stoxx.Web) | Aplicación web ASP.NET Core y Blazor Server. |
-| Documentación técnica | [índice de documentación](../README.md) | Arquitectura, ejecución, modelo de datos, QA y guía de usuario. |
+| Presentación final | [Presentacion-STOXX-Defensa-Final.pptx](presentacion/Presentacion-STOXX-Defensa-Final.pptx) | Presentar el propósito, módulos, flujo de venta y persistencia SQLite del proyecto. |
+| Video de demostración web | [STOXX-Presentacion-Web.mp4](video/STOXX-Presentacion-Web.mp4) | Recorrido narrado de la funcionalidad web, 3 min 43 s. |
+| Subtítulos | [STOXX-Presentacion-Web-subtitulos.srt](video/STOXX-Presentacion-Web-subtitulos.srt) | Subtítulos del video. |
+| Aportes individuales | [Informe PDF](informe/Informe-aportes-individuales-Luis-Miguel.pdf) y [fuente Markdown](informe/aportes-individuales-luis-miguel.md) | Informe individual para Moodle. |
+| Código | [`src/Stoxx.Web`](../../src/Stoxx.Web) | Aplicación ASP.NET Core y Blazor Server. |
+| Documentación | [Índice](../README.md) | Arquitectura, instalación, datos, QA y guía de usuario. |
 
-## Correspondencia con la rúbrica de defensa
+## Correspondencia con la rúbrica
 
-| Criterio | Evidencia organizada en el repositorio | Alcance que se explica en la defensa |
+| Criterio | Evidencia | Alcance que se explica |
 |---|---|---|
-| Implementación técnica | Código en [`src/Stoxx.Web`](../../src/Stoxx.Web), arquitectura y [esquema SQL Server](../../sqlserver/01-create-database.sql). | POO, validaciones de venta, manejo de errores y configuración de persistencia; no declarar una prueba que no se ejecutó. |
-| Calidad del producto | [Video web de 3:42](video/STOXX-Presentacion-Web.mp4), capturas funcionales y guía de demostración. | El video recorre pantallas reales; la rúbrica también pide una demostración en vivo durante la exposición. |
-| Defensa técnica individual | [Presentación final](presentacion/Presentacion-STOXX-Defensa-Final.pptx) y [guía de tablas y flujo](#tablas-principales-para-defender-el-proyecto). | Explicar el código propio y seguir el recorrido de venta, actualización de stock y cierre. |
-| GitHub y aportes individuales | [Informe individual PDF](informe/Informe-aportes-individuales-Luis-Miguel.pdf) y [fuente Markdown](informe/aportes-individuales-luis-miguel.md). | Los commits enlazados son verificables. La release final de `v1.0.0` queda pendiente hasta completar los criterios QA indicados en [Entrega Hito 5](../entrega-hito-5.md). |
-| Documentación | [README raíz](../../README.md), [manual de usuario](../../MANUAL_USUARIO.md), [manual técnico](../manuales/instalacion-y-ejecucion.md) e índice de documentación. | Un tercero encuentra requisitos, configuración, instalación, uso y estructura de datos. |
-| Pruebas y aceptación | [Matriz QA](../../QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md), [E-10 SQL Server local](../../QA/evidencias/E-10-sqlserver-local-2026-12-13.md), [E-11 pruebas automatizadas](../../QA/evidencias/E-11-pruebas-automatizadas-2026-12-14.md). | Separar resultados históricos SQLite, pruebas automatizadas actuales, conexión/esquema local SQL Server y lo que falta verificar en Render. |
-| Presentación y mercado | [Presentación final](presentacion/Presentacion-STOXX-Defensa-Final.pptx), [video](video/STOXX-Presentacion-Web.mp4) y [costos y viabilidad](../presentacion/costos-y-viabilidad.md). | La presentación aborda producto, valor, costos estimados y viabilidad; el video se concentra en el uso de la web. |
+| Implementación técnica | Código, [arquitectura](../arquitectura.md) y [modelo de datos](../modelo-de-datos.md). | Componentes, validaciones, API, persistencia SQLite y límites reales. |
+| Calidad del producto | Video, matriz QA y guía de usuario. | Funciones que se han demostrado y pendientes de probar. |
+| Defensa individual | Presentación y este guion. | Explicar el flujo de venta, stock, caja y las tablas principales. |
+| GitHub y aportes | [Informe PDF](informe/Informe-aportes-individuales-Luis-Miguel.pdf). | Aportes enlazados con commits del repositorio. |
+| Documentación | README, manuales y documentación de arquitectura. | Instalación, ejecución, uso y estructura del sistema. |
+| Presentación y mercado | Presentación final, video y [costos y viabilidad](../presentacion/costos-y-viabilidad.md). | Producto, valor y costos sin atribuir servicios no implementados. |
 
-## Qué entregar en Moodle
+El material titulado Hito 5 SQL Server y los scripts de `sqlserver/` son recursos académicos del tema SQL Server; la aplicación web actual usa SQLite.
 
-La modalidad indicada para esta actividad es individual en Moodle. Comparte el [repositorio oficial](https://github.com/estluismiguelyucrate-blip/PR2-2026-STOXX) y adjunta el [informe individual en PDF](informe/Informe-aportes-individuales-Luis-Miguel.pdf). El video, la presentación y la documentación quedan disponibles desde este repositorio. El día de la defensa realiza también el recorrido funcional en vivo que aparece en el guion siguiente.
+## Qué subir a Moodle
 
-## Guion de demostración en vivo
+Comparte el [repositorio oficial](https://github.com/estluismiguelyucrate-blip/PR2-2026-STOXX) y adjunta el [informe individual PDF](informe/Informe-aportes-individuales-Luis-Miguel.pdf). La presentación, el video y la documentación están publicados en el repositorio. Durante la defensa realiza también una demostración funcional en vivo.
+
+## Guion de demostración
 
 1. Presenta STOXX como una aplicación web para ventas e inventario de pequeños comercios.
 2. Inicia sesión y muestra los roles y el resumen del día.
-3. Abre **Productos** y explica código, costo, precio, existencias y mínimo de stock.
-4. Abre o confirma una caja, registra una venta y muestra el total antes de confirmarla.
-5. Explica que la operación valida cantidades y existencias; una venta persiste su encabezado y sus detalles, y descuenta el stock dentro de una transacción.
-6. Muestra compras y proveedores, y cómo recibir una compra incrementa existencias.
-7. Cierra caja y explica efectivo esperado, monto contado y diferencia.
-8. Abre reportes y termina mostrando en el código dónde se configura EF Core con `UseSqlServer`.
+3. En **Productos**, explica código, costo, precio, existencias y mínimo de stock.
+4. Abre una caja y registra una venta ficticia.
+5. Muestra que la venta guarda cabecera y detalles y descuenta existencias.
+6. Explica proveedores y compras recibidas, que aumentan el inventario.
+7. Cierra caja y muestra efectivo esperado, monto contado y diferencia.
+8. Muestra reportes y explica que EF Core guarda los datos en `stoxx.db` con `UseSqlite`.
 
-Usa datos ficticios para la exposición. La aplicación desplegada y sus credenciales deben comprobarse antes del evento. El código configura SQL Server, pero el repositorio no contiene el secreto de conexión de Render ni permite certificar por sí solo qué proveedor usa la instancia actualmente desplegada; revisa la nota de estado en el [README principal](../../README.md).
+Usa datos ficticios. Comprueba antes de la defensa que la aplicación publicada responde y que el archivo SQLite está en un disco persistente.
 
-## Tablas principales para defender el proyecto
+## Tablas principales
 
-Las clases de entidad y el contexto están en `src/Stoxx.Web/Data/Entities.cs` y `src/Stoxx.Web/Data/AppDbContext.cs`.
+Las entidades están en `src/Stoxx.Web/Data/Entities.cs` y se registran en `AppDbContext.cs`.
 
-| Tabla / entidad | Función | Relación principal |
+| Tabla | Función | Relación principal |
 |---|---|---|
-| `Products` | Catálogo, precios, existencias y umbral de stock bajo. | Se relaciona con líneas de venta y compras. |
-| `Sales` | Encabezado de venta: fecha, medio de pago, total y cajero. | Pertenece a una sesión de caja; contiene líneas de venta. |
-| `SaleItems` | Producto, cantidad, precio y costo unitario guardados al vender. | Une una venta con un producto. |
-| `CashSessions` | Apertura y cierre, montos y responsables. | Una sesión puede agrupar varias ventas. |
+| `Products` | Catálogo, precios y existencias. | Se relaciona con líneas de venta y compras. |
+| `Sales` | Cabecera de venta: fecha, medio de pago, total y cajero. | Pertenece a una sesión de caja y contiene detalles. |
+| `SaleItems` | Producto, cantidad, precio y costo guardados al vender. | Une una venta con un producto. |
+| `CashSessions` | Apertura, cierre y montos de caja. | Puede agrupar varias ventas. |
 | `Suppliers` | Datos de proveedores. | Se relaciona con compras. |
 | `Purchases` | Recepción de productos, cantidades y costos. | Vincula proveedor y producto. |
-| `Users` | Nombre de usuario, hash de contraseña y rol. | Identidad usada por los módulos con permisos. |
+| `Users` | Usuario, hash de contraseña y rol. | Controla permisos de acceso. |
 
-`AppDbContext` declara los `DbSet`, índices únicos para nombre de usuario y código de producto, precisión decimal para dinero y restricciones de borrado para conservar referencias históricas. Consulta el [modelo de datos completo](../modelo-de-datos.md) para el diagrama y las decisiones adicionales.
+`AppDbContext` declara los `DbSet`, índices únicos y restricciones relacionales. `EnsureCreated` crea el esquema cuando el archivo o las tablas no existen; no agrega datos de ejemplo.
 
-## SQL Server y ejecución local
+## SQLite y ejecución local
 
-La aplicación web registra `UseSqlServer` en `src/Stoxx.Web/Program.cs`. El perfil Development ya apunta a `.\SQLEXPRESS`, base `Stoxx`, desde `src/Stoxx.Web/appsettings.Development.json`. Si necesitas otra instancia, puedes sustituirla con una variable de entorno:
+La aplicación usa `UseSqlite`. Localmente el archivo predeterminado es `src/Stoxx.Web/data/stoxx.db`; en Render, `STOXX_DATA_DIR=/var/data` lo guarda como `/var/data/stoxx.db` en el disco persistente.
 
 ```powershell
-$env:ConnectionStrings__DefaultConnection = "Server=MI_INSTANCIA;Database=Stoxx;Trusted_Connection=True;TrustServerCertificate=True"
 dotnet run --project src/Stoxx.Web/Stoxx.Web.csproj --urls http://localhost:5080
 ```
 
-Luego abre `http://localhost:5080`. La guía completa de requisitos, configuración y diagnóstico está en [instalación y ejecución](../manuales/instalacion-y-ejecucion.md). No subas credenciales ni cadenas privadas al repositorio.
-
-## Estado de comprobaciones
-
-La documentación distingue las pruebas históricas de SQLite de la evidencia nueva para SQL Server. Revisa [E-10: verificación local de SQL Server](../../QA/evidencias/E-10-sqlserver-local-2026-12-13.md) y la [matriz QA](../../QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md). Que el código tenga `UseSqlServer` no demuestra que Render esté conectado a SQL Server: esa verificación necesita acceso al entorno y a su configuración privada.
+La suite automatizada usa bases SQLite temporales. E-10 registra una comprobación histórica hecha con SQL Server y no describe el proveedor actual.

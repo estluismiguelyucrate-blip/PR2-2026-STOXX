@@ -2,26 +2,26 @@
 
 ## Alcance
 
-MVP web académico para catálogo e inventario, ventas en efectivo/QR, compras, caja y reportes diarios. ASP.NET Core 10, Blazor Server y SQL Server.
+MVP web académico para catálogo e inventario, ventas en efectivo/QR, compras, caja y reportes diarios. ASP.NET Core 10, Blazor Server y SQLite mediante Entity Framework Core.
 
 ## Preparación
 
 - Requisito local: .NET 10 SDK.
 - Ejecutar: `dotnet run --project src/Stoxx.Web/Stoxx.Web.csproj --urls http://localhost:5080`.
 - Abrir `http://localhost:5080` y crear la primera cuenta administradora en una base vacía.
-- La aplicación usa SQL Server desde `ConnectionStrings:DefaultConnection` y crea las tablas al iniciar si la base está vacía. `STOXX_DATA_DIR` conserva las claves de protección de datos. Para demostración usar datos ficticios.
-- La conexión de Render requiere configurar `ConnectionStrings__DefaultConnection` como variable secreta con una instancia SQL Server disponible.
-- La URL de Render, configuración de administrador y disponibilidad deben confirmarse antes de presentar.
+- Localmente la base se crea en `src/Stoxx.Web/data/stoxx.db` (o bajo `STOXX_DATA_DIR` si se define).
+- En Render, `STOXX_DATA_DIR=/var/data` guarda `stoxx.db` en el disco persistente.
+- La URL pública y la persistencia tras reinicio deben comprobarse antes de presentar.
 
 ## Verificación efectuada
 
-- Suite local en clon limpio: `dotnet test tests/Stoxx.Web.Tests/Stoxx.Web.Tests.csproj --configuration Release`: 5 aprobadas, 0 fallidas, 0 omitidas.
-- CI registrado previamente para el commit base: correcto.
-- La matriz QA registra TC-01 aprobado en Render y TC-02–TC-13 pendientes; véase [issue #2](https://github.com/estluismiguelyucrate-blip/PR2-2026-STOXX/issues/2). Un recorrido HTTP local anterior se documenta por separado y no sustituye esa matriz.
+- Los resultados de QA anteriores están fechados y ligados a commits previos; consulta la [matriz QA](../QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md).
+- La evidencia E-10 corresponde a una configuración anterior de SQL Server y no acredita la configuración SQLite actual.
+- El endpoint público `/api/health` no prueba por sí solo la persistencia de los datos.
 
 ## Límites conocidos
 
 - No valida pagos QR con un banco, no emite facturas fiscales y no integra contabilidad externa.
-- Las pruebas manuales de creación inicial, roles, operaciones, cierres, reportes y persistencia en Render requieren ejecución y evidencia por el equipo.
+- `EnsureCreated` crea tablas, pero no inserta datos de ejemplo ni actualiza un esquema SQLite existente.
 - La licencia todavía necesita aprobación del equipo; revisar `LICENSE` antes de redistribuir.
 - Esta es una Release Candidate y no declara aprobados los casos manuales pendientes.

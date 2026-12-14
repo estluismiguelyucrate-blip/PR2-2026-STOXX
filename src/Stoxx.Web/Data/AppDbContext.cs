@@ -16,8 +16,6 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     {
         modelBuilder.Entity<AppUser>().HasIndex(x => x.UserName).IsUnique();
         modelBuilder.Entity<Product>().HasIndex(x => x.Code).IsUnique();
-        if (Database.IsSqlServer())
-            modelBuilder.Entity<Product>().Property(x => x.Code).UseCollation("Latin1_General_100_BIN2");
         modelBuilder.Entity<Product>().Property(x => x.CostPrice).HasPrecision(12, 2);
         modelBuilder.Entity<Product>().Property(x => x.UnitPrice).HasPrecision(12, 2);
         modelBuilder.Entity<Sale>().Property(x => x.Total).HasPrecision(12, 2);

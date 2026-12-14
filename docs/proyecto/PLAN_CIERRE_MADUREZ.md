@@ -4,7 +4,7 @@ Usar esta lista en la reunión del equipo. Marcar una tarea como completa solo c
 
 ## Observación sobre la consistencia de las fuentes
 
-El PDF del proyecto contiene versiones técnicas incompatibles: las páginas iniciales describen una aplicación de escritorio en C++/Java y páginas posteriores describen una aplicación web en C#. El repositorio actual contiene una aplicación ASP.NET Core/Blazor Server que configura SQL Server mediante Entity Framework Core. Se conservaron ambos documentos fuente y se prepararon una [copia del PDF con una nota técnica complementaria](Proyecto_Programa_Unido_con_Gantt_actualizado.pdf) y una [presentación Hito 5](../presentacion/Presentacion-Hito-5-SQLServer.pptx) con la arquitectura observada. La configuración efectiva de SQL Server en Render debe confirmarse en el panel del servicio y con acceso a sus variables privadas. La observación del Gantt original está resumida en [seguimiento](../gantt/seguimiento.md).
+El PDF del proyecto contiene versiones técnicas incompatibles: las páginas iniciales describen una aplicación de escritorio en C++/Java y páginas posteriores describen una aplicación web en C#. El repositorio actual contiene una aplicación ASP.NET Core/Blazor Server que usa SQLite con Entity Framework Core. Se conservaron ambos documentos fuente; la presentación Hito 5 sobre SQL Server es material académico separado de la persistencia actual de STOXX. La persistencia desplegada depende del disco de Render montado en `/var/data` y debe comprobarse en el entorno. La observación del Gantt original está resumida en [seguimiento](../gantt/seguimiento.md).
 
 ## 1. Documentación
 

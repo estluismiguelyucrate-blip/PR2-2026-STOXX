@@ -8,8 +8,8 @@ Aplicación web académica para registrar ventas, controlar inventario y consult
 - **Proyecto:** PR2-2026-STOXX.
 - **Tipo:** MVP académico en desarrollo y validación.
 - **Aplicación publicada:** [stocks-con-3x.onrender.com](https://stocks-con-3x.onrender.com/). La [nota rápida de acceso para la demostración](DEMO_STOXX.txt) permite compartir el enlace; la disponibilidad y la configuración de la cuenta administradora deben verificarse antes de cada demostración.
-- **Base de datos:** el código actual de la aplicación web usa SQL Server mediante Entity Framework Core. Render debe tener configurada la variable secreta `ConnectionStrings__DefaultConnection` con acceso a una instancia SQL Server. El repositorio no incluye esa credencial ni permite confirmar desde aquí el estado actual de Render.
-- **Estado de calidad:** los resultados históricos están descritos en la [matriz de QA](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md) y en [E-09](QA/evidencias/E-09-pruebas-manuales-2026-12-06.md). Esas pruebas se realizaron antes del cambio de proveedor y no demuestran que SQL Server haya sido validado.
+- **Base de datos:** la aplicación web usa SQLite mediante Entity Framework Core. Localmente crea `src/Stoxx.Web/data/stoxx.db`; en Render usa el disco persistente montado en `/var/data`.
+- **Estado de calidad:** los recorridos manuales históricos están descritos en la [matriz de QA](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md). La evidencia E-10 de SQL Server corresponde a una configuración anterior y no describe el proveedor actual.
 
 ## Propósito y alcance
 
@@ -33,18 +33,18 @@ El detalle de responsabilidades está en [documentación del equipo](docs/equipo
 - Apertura y cierre de caja, incluyendo efectivo esperado y diferencia.
 - Registro de proveedores y compras recibidas que aumentan el inventario.
 - Resumen diario, alertas de stock bajo y totales por forma de pago.
-- Persistencia en SQL Server.
+- Persistencia en SQLite.
 
 ## Tecnologías y requisitos
 
 - C# y ASP.NET Core 10 con componentes Blazor Server.
 - .NET SDK 10 para desarrollo y pruebas.
-- SQL Server mediante Entity Framework Core 10 y el proveedor `Microsoft.EntityFrameworkCore.SqlServer`.
+- SQLite mediante Entity Framework Core 10 y el proveedor `Microsoft.EntityFrameworkCore.Sqlite`.
 - Docker para la publicación configurada en Render.
 
-El repositorio contiene un ejecutable web ASP.NET Core y un proyecto de pruebas; no contiene una aplicación C# de consola independiente. En el perfil de desarrollo de Visual Studio, la aplicación usa por defecto `.\SQLEXPRESS` y la base `Stoxx`; Render debe apuntar a una instancia SQL Server accesible.
+El repositorio contiene una aplicación web ASP.NET Core y un proyecto de pruebas; no contiene una aplicación C# de consola independiente. SQLite persiste en `data/stoxx.db` bajo el directorio de datos configurado.
 
-Para ejecutar localmente necesitas una instancia SQL Server y una cadena de conexión. Consulta el [manual técnico de instalación](docs/manuales/instalacion-y-ejecucion.md). En el primer inicio, Entity Framework Core crea las tablas con `EnsureCreated` si la base está vacía.
+Para ejecutar localmente necesitas .NET SDK 10; no hace falta instalar un servidor de base de datos. Consulta el [manual técnico de instalación](docs/manuales/instalacion-y-ejecucion.md). En el primer inicio, Entity Framework Core crea las tablas con `EnsureCreated` si el archivo de base aún no existe.
 
 ## Ejecución local
 
@@ -57,10 +57,10 @@ Para ejecutar localmente necesitas una instancia SQL Server y una cadena de cone
    dotnet run --project src/Stoxx.Web/Stoxx.Web.csproj --urls http://localhost:5080
    ```
 
-4. Con el perfil **Stoxx.Web** de Visual Studio o `dotnet run`, el entorno Development toma la conexión predeterminada de `src/Stoxx.Web/appsettings.Development.json`. Si usas otra instancia, define `ConnectionStrings__DefaultConnection` para sobrescribirla. No guardes secretos en ese archivo.
+4. La aplicación crea automáticamente la base `data/stoxx.db` bajo su directorio de datos. En Render, `STOXX_DATA_DIR=/var/data` apunta al disco persistente.
 5. Abre [http://localhost:5080](http://localhost:5080). En una base vacía, completa el flujo de configuración inicial de la cuenta administradora.
 
-`STOXX_DATA_DIR` guarda las claves de protección de datos; la base está en el servidor SQL configurado, no en ese directorio. No agregues contraseñas, cadenas de conexión ni datos reales al repositorio. Usa información ficticia para desarrollo y demostraciones.
+`STOXX_DATA_DIR` indica dónde guardar la base SQLite y las claves de protección de datos. No agregues contraseñas ni bases con datos personales al repositorio. Usa información ficticia para desarrollo y demostraciones.
 
 ### Pruebas
 
@@ -77,13 +77,13 @@ La matriz de [pruebas manuales](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md) indica c�
 - [Entrega Demo Day](docs/entrega/README.md): presentación final, video narrado, subtítulos, guion para la demostración, resumen de tablas principales e informe individual para Moodle.
 - [Índice de documentación](docs/README.md): guía de ubicación de alcance, requisitos, arquitectura, datos, planificación, diagramas, manuales y equipo.
 - [Arquitectura](docs/arquitectura.md), [modelo de datos](docs/modelo-de-datos.md) y [manual de ejecución local](docs/manuales/instalacion-y-ejecucion.md).
-- [Script SQL Server para preparar una base vacía](sqlserver/01-create-database.sql) y [lista de entrega del Hito 5](docs/entrega-hito-5.md).
+- [Material de estudio de SQL Server](sqlserver/01-create-database.sql) (separado del proveedor SQLite de la aplicación) y [lista de entrega del Hito 5](docs/entrega-hito-5.md).
 - [Informe individual de aportes verificables](docs/equipo/aportes-individuales-luis-miguel.md).
 - [Criterios de cierre y madurez](docs/proyecto/PLAN_CIERRE_MADUREZ.md).
 - [Planificación y cronograma de cierre](docs/planificacion/CRONOGRAMA_MADUREZ.md) y [seguimiento del Gantt](docs/gantt/seguimiento.md).
 - [Responsabilidades y riesgos](docs/gestion/RIESGOS_Y_RESPONSABILIDADES.md).
 - [Matriz de pruebas](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md) y [cómo guardar evidencias](QA/evidencias/README.md).
-- [Documento del proyecto](docs/proyecto/Proyecto_Programa_Unido_con_Gantt_actualizado.pdf), [presentación final STOXX](docs/entrega/presentacion/Presentacion-STOXX-Defensa-Final.pptx), [presentación Hito 5 SQL Server](docs/presentacion/Presentacion-Hito-5-SQLServer.pptx), [video de demostración](docs/entrega/video/STOXX-Presentacion-Web.mp4) y [Gantt editable](docs/gantt/Diagrama_Gantt_tabla.xlsx). Se conservaron las fuentes originales; consulta la nota sobre discrepancias técnicas en el [plan de cierre](docs/proyecto/PLAN_CIERRE_MADUREZ.md).
+- [Documento del proyecto](docs/proyecto/Proyecto_Programa_Unido_con_Gantt_actualizado.pdf), [presentación final STOXX](docs/entrega/presentacion/Presentacion-STOXX-Defensa-Final.pptx), [material académico Hito 5 SQL Server](docs/presentacion/Presentacion-Hito-5-SQLServer.pptx) (separado del proveedor SQLite de la app), [video](docs/entrega/video/STOXX-Presentacion-Web.mp4) y [Gantt editable](docs/gantt/Diagrama_Gantt_tabla.xlsx). Consulta la nota sobre discrepancias técnicas en el [plan de cierre](docs/proyecto/PLAN_CIERRE_MADUREZ.md).
 
 ## Estructura del repositorio
 

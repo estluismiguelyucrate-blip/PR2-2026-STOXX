@@ -8,9 +8,9 @@
 
 Ejecutar cada caso con datos ficticios. Antes de la ejecución, registrar la fecha y el entorno (local o Render). Guardar capturas en `QA/evidencias/` y nombrarlas con el ID del caso. No incluir contraseñas, tokens, datos personales ni secretos.
 
-**Estados registrados:** TC-01–TC-13 contienen resultados históricos del entorno y fechas indicados. TC-14 documenta la comprobación SQL Server local más reciente. Ninguno se amplía más allá de su alcance anotado.
+**Estados registrados:** TC-01–TC-13 y TC-14 conservan resultados históricos de sus respectivas fechas y configuraciones. No deben interpretarse como una comprobación del commit actual sin repetirlos.
 
-> **Nota de vigencia (14-12-2026):** los resultados históricos TC-01–TC-13 se obtuvieron antes del commit `e34e472` que cambió el proveedor de la aplicación web de SQLite a SQL Server. No acreditan el funcionamiento de la versión SQL Server actual. La suite automatizada sí se reejecutó el 14-12 y aprobó 5/5 casos en Release (ver [E-11](../evidencias/E-11-pruebas-automatizadas-2026-12-14.md)), pero usa SQLite temporal y no prueba SQL Server. La comprobación local SQL Server está en [E-10](../evidencias/E-10-sqlserver-local-2026-12-13.md); falta ejecutar los recorridos pertinentes contra SQL Server y verificar la persistencia/versión desplegada en Render. El endpoint `/api/health` por sí solo no identifica el commit ni el proveedor conectado.
+> **Nota de vigencia:** el código actual en `main` volvió a SQLite. TC-14 y E-10 documentan una ejecución histórica con SQL Server, no el proveedor actual. TC-01–TC-13 y E-11 también son evidencias de sus fechas/commits; repite los casos aplicables antes de declarar la versión actual aceptada. El endpoint `/api/health` por sí solo no confirma la persistencia del archivo en Render.
 
 | ID | Prueba y pasos | Resultado esperado | Estado | Evidencia |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ Ejecutar cada caso con datos ficticios. Antes de la ejecución, registrar la fec
 | TC-11 | Iniciar sesión con cada rol disponible e intentar acceder a operaciones de otros roles. | Las operaciones restringidas no pueden realizarse por un usuario sin permiso. | Aprobado: Cajero obtuvo HTTP 403 en usuarios y compras, y HTTP 200 en reporte permitido. | [E-09](../evidencias/E-09-pruebas-manuales-2026-12-06.md) |
 | TC-12 | Crear un registro de prueba, reiniciar el servicio y volver a consultarlo. | El registro continúa disponible en el entorno con persistencia configurada. | Aprobado: tras reiniciar, persistieron producto, stock, venta, compra y usuario; API HTTP 200. | [E-09](../evidencias/E-09-pruebas-manuales-2026-12-06.md) |
 | TC-13 | Consultar una alerta con stock por debajo del mínimo configurado. | El producto se identifica como stock bajo según la regla configurada. | Aprobado: stock 2 frente a mínimo 3; alerta visible en resumen. | [captura](../evidencias/TC-13-alerta-stock.png) y [E-09](../evidencias/E-09-pruebas-manuales-2026-12-06.md) |
-| TC-14 | Iniciar la versión actual con una cadena de conexión SQL Server y comprobar la creación del esquema inicial. | La app conecta, completa el arranque y aparecen las siete tablas del modelo. | Aprobado en SQL Server 2025 Express local el 13-12-2026; no prueba flujos de negocio ni Render. | [E-10](../evidencias/E-10-sqlserver-local-2026-12-13.md) |
+| TC-14 | Caso histórico: iniciar una versión anterior configurada con SQL Server y comprobar el esquema inicial. | La app conecta y aparecen las siete tablas del modelo en esa configuración. | Aprobado en SQL Server 2025 Express local el 13-12-2026; no corresponde al proveedor actual. | [E-10](../evidencias/E-10-sqlserver-local-2026-12-13.md) |
 
 ## Ejecución local adicional del 20-10-2026
 
@@ -39,7 +39,7 @@ Esta ejecución no se hizo contra Render y no cubre todos los pasos/datos espec�
 
 Se incorporó un proyecto de pruebas de integración en `tests/Stoxx.Web.Tests/` y un flujo de GitHub Actions en `.github/workflows/dotnet-ci.yml`. Las pruebas automatizadas cubren el endpoint de salud, la creación inicial de administrador de un solo uso, inicio de sesión, rechazo de usuarios no autenticados y restricción de gestión de usuarios para el rol cajero.
 
-**Estado histórico:** el flujo del commit `f84e1d5` falló (3 de 5 pruebas) porque la configuración inicial de administrador respondió 409 en vez de 200. Se corrigió el aislamiento de la base temporal por fábrica de prueba. En el commit `32bed0c`, GitHub Actions compiló sin advertencias ni errores y aprobó las 5 pruebas automáticas. Ver [E-07 — CI](../evidencias/E-07-github-actions-2026-10-20.md). Estos resultados anteceden a la migración a SQL Server y deben repetirse en el commit final; no acreditan el proveedor SQL Server.
+**Estado histórico:** el flujo del commit `f84e1d5` falló (3 de 5 pruebas) porque la configuración inicial de administrador respondió 409 en vez de 200. Se corrigió el aislamiento de la base temporal por fábrica de prueba. En el commit `32bed0c`, GitHub Actions compiló sin advertencias ni errores y aprobó las 5 pruebas automáticas. Ver [E-07 — CI](../evidencias/E-07-github-actions-2026-10-20.md). Esos resultados son históricos; repite la suite para acreditar el commit actual.
 
 **Reejecución local:** el 6 de diciembre de 2026 se ejecutó la suite Release desde un clon limpio y pasaron 5 de 5 pruebas (0 fallidas, 0 omitidas). Ver [E-08 — ejecución local](../evidencias/E-08-pruebas-automatizadas-2026-12-06.md). Esta reejecución automatizada no cambia los estados manuales TC-02 a TC-13.
 

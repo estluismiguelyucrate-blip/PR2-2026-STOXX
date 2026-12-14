@@ -9,4 +9,3 @@ Data/*.db-shm
 Data/*.db-wal
 Data/keys/
 appsettings.*.json
-!appsettings.Development.json

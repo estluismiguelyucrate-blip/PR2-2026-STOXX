@@ -35,7 +35,7 @@ Implementar y validar una aplicación web que permita registrar ventas, actualiz
 - Apertura y cierre de caja.
 - Registro de proveedores y compras recibidas.
 - Alertas de stock mínimo y resumen diario.
-- Persistencia de datos con SQL Server y configuración de despliegue en Render.
+- Persistencia de datos con SQLite y disco persistente configurado en Render.
 
 ### Fuera del alcance actual
 
@@ -69,7 +69,7 @@ Estos criterios son objetivos de aceptación, no una afirmación de que ya esté
 
 ## 6. Restricciones y supuestos
 
-- La aplicación está desarrollada en C# con ASP.NET Core/Blazor Server y SQL Server. La conexión en Render depende de una cadena configurada fuera del repositorio.
+- La aplicación está desarrollada en C# con ASP.NET Core/Blazor Server y SQLite. En Render, la persistencia depende del disco `/var/data` configurado para el servicio.
 - El catálogo de productos empieza vacío; el equipo debe introducir datos ficticios para las pruebas.
 - La URL pública depende de la disponibilidad y configuración del servicio de Render.
 - La persistencia en producción depende de que el volumen de datos esté correctamente montado y configurado.

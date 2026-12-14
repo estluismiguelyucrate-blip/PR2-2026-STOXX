@@ -187,7 +187,6 @@ public sealed class AuthAndAuthorizationTests
         {
             builder.UseEnvironment("Development");
             builder.UseSetting("STOXX_DATA_DIR", _dataDirectory);
-            builder.UseSetting("ConnectionStrings:DefaultConnection", "Server=localhost;Database=StoxxTests;Integrated Security=True;TrustServerCertificate=True");
             builder.ConfigureTestServices(services =>
             {
                 services.RemoveAll<IDbContextOptionsConfiguration<AppDbContext>>();

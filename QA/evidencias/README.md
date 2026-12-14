@@ -24,9 +24,9 @@ Usar los nombres TC-01 a TC-14 definidos en la matriz, por ejemplo:
 - [E-05 — ejecución local](qa-runtime-2026-10-20.md): registro de recorrido HTTP con base SQLite temporal y datos ficticios. No corresponde a Render.
 - [E-06 — acceso público a Render](E-06-render-acceso-2026-10-20.md): comprobación de solo lectura; la URL cargó y solicitó configurar el primer administrador. No se creó una cuenta en producción.
 - [E-07 — GitHub Actions](E-07-github-actions-2026-10-20.md): compilación correcta y 5 de 5 pruebas automatizadas aprobadas en el commit `32bed0c`.
-- [E-10 — SQL Server local](E-10-sqlserver-local-2026-12-13.md): conexión local a SQL Server 2025 Express, creación de las siete tablas y respuesta HTTP 200.
-- [E-11 — pruebas automatizadas](E-11-pruebas-automatizadas-2026-12-14.md): 5/5 aprobadas en Release sobre el commit de código revisado; la suite usa SQLite temporal y no reemplaza la verificación de SQL Server.
+- [E-10 — SQL Server local, histórica](E-10-sqlserver-local-2026-12-13.md): conexión local a SQL Server 2025 Express, creación de las siete tablas y respuesta HTTP 200 en una configuración anterior.
+- [E-11 — pruebas automatizadas](E-11-pruebas-automatizadas-2026-12-14.md): 5/5 aprobadas en Release sobre el commit indicado; la suite usa SQLite temporal.
 
 Para la exposición, usar la [presentación Hito 5 con SQL Server](../../docs/presentacion/Presentacion-Hito-5-SQLServer.pptx) y consultar la [nota técnica añadida al documento PDF](../../docs/proyecto/Proyecto_Programa_Unido_con_Gantt_actualizado.pdf). Los documentos fuente originales se conservaron sin cambios.
 
-TC-01–TC-13 conservan resultados históricos de la versión anterior con SQLite. E-10 acredita conexión/esquema SQL Server local, no los flujos completos ni Render. E-05 acredita ejecución local histórica; E-06 acredita únicamente la carga de la URL pública en 2026-10; E-07 acredita la suite automatizada en un commit anterior. Lee la nota de vigencia en la matriz; ninguno de esos registros sustituye la validación de aceptación completa de la versión SQL Server.
+TC-01–TC-13, E-10 y E-11 conservan resultados históricos y sus configuraciones/commits originales. El código actual usa SQLite; repite los casos antes de declarar aprobada la versión actual. E-05 acredita ejecución local histórica; E-06 acredita únicamente la carga de la URL pública en 2026-10; E-07 acredita la suite automatizada en un commit anterior. Lee la nota de vigencia en la matriz.

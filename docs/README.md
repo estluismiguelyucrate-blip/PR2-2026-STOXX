@@ -10,7 +10,7 @@ Esta carpeta conserva los documentos existentes y señala el archivo fuente de c
 | Modelo de datos | [Modelo de datos](modelo-de-datos.md) | Entidades, relaciones y restricciones configuradas. |
 | Planificación | [Cronograma de cierre](planificacion/CRONOGRAMA_MADUREZ.md) y [seguimiento del Gantt](gantt/seguimiento.md) | Tareas propuestas, hitos y fuente editable del equipo. |
 | Diagramas | [Diagrama de datos](diagramas/modelo-de-datos.md) | Relaciones implementadas en Entity Framework Core. |
-| Manuales | [Instalación y ejecución](manuales/instalacion-y-ejecucion.md) | Configuración SQL Server local y Render, pruebas y diagnóstico. |
+| Manuales | [Instalación y ejecución](manuales/instalacion-y-ejecucion.md) | Configuración SQLite local y en Render, pruebas y diagnóstico. |
 | Entrega Hito 5 | [Lista de entrega y estado](entrega-hito-5.md) | Evidencias de la rúbrica, pendientes de publicación y comprobaciones necesarias. |
 | Demo Day | [Paquete final de entrega](entrega/README.md) | Presentación, video, subtítulos, guion, guía de tablas y el informe individual para Moodle. |
 | Equipo | [Integrantes y roles](equipo/integrantes-y-roles.md), [acuerdos de trabajo](equipo/acuerdos-de-trabajo.md), [aportes individuales verificables](equipo/aportes-individuales-luis-miguel.md) | Responsabilidades registradas y commits enlazados para el informe individual. |
@@ -20,7 +20,7 @@ Esta carpeta conserva los documentos existentes y señala el archivo fuente de c
 ## Material de presentación y fuentes
 
 - [Documento del proyecto actualizado](proyecto/Proyecto_Programa_Unido_con_Gantt_actualizado.pdf) y [fuente original](proyecto/Proyecto_Programa_Unido_con_Gantt.pdf).
-- [Presentación Hito 5 SQL Server](presentacion/Presentacion-Hito-5-SQLServer.pptx), [presentación anterior](presentacion/Presentacion-actualizada-v2.pptx) y [fuente inicial](presentacion/Presentacion.pptx).
+- [Material académico Hito 5 SQL Server](presentacion/Presentacion-Hito-5-SQLServer.pptx) (separado de la persistencia SQLite de la app), [presentación anterior](presentacion/Presentacion-actualizada-v2.pptx) y [fuente inicial](presentacion/Presentacion.pptx).
 - [Costos y viabilidad para la defensa](presentacion/costos-y-viabilidad.md), con supuestos, partidas no cotizadas y fuentes de precios.
 - [Gantt editable](gantt/Diagrama_Gantt_tabla.xlsx) y [exportación PNG](gantt/Diagrama_Gantt.png).
 
