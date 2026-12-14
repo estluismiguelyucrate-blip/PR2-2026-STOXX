@@ -49,8 +49,8 @@ Para ejecutar localmente necesitas una instancia SQL Server y una cadena de cone
 ## Ejecución local
 
 1. Instala el [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
-2. Clona el repositorio y abre una terminal en su raíz.
-3. Ejecuta:
+2. Clona el repositorio. Para abrirlo en Visual Studio, usa **Archivo → Abrir → Proyecto o solución** y selecciona `STOXX.sln` en la raíz. En el Explorador de soluciones, `Program.cs` aparece dentro de `src/Stoxx.Web`.
+3. Para ejecutarlo desde terminal, abre una terminal en la raíz y ejecuta:
 
    ```powershell
    dotnet run --project src/Stoxx.Web/Stoxx.Web.csproj --urls http://localhost:5080
