@@ -27,12 +27,12 @@ public static class UserEndpoints
             AppDbContext db,
             IPasswordHasher<AppUser> hasher) =>
         {
-            var validation = ValidateCredentials(request.Name, request.UserName, request.Password);
+            var validation = RequestValidation.ValidateCredentials(request.Name, request.UserName, request.Password);
             if (validation is not null) return Results.BadRequest(new { message = validation });
             if (request.Role is not (Roles.Admin or Roles.Cashier or Roles.Inventory))
                 return Results.BadRequest(new { message = "Selecciona un rol válido." });
         
-            var userName = NormalizeUserName(request.UserName);
+            var userName = RequestValidation.NormalizeUserName(request.UserName);
             if (await db.Users.AnyAsync(x => x.UserName == userName))
                 return Results.Conflict(new { message = "Ese usuario ya existe." });
         
