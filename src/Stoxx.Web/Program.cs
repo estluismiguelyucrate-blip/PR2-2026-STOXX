@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Stoxx.Web.Endpoints;
 using Stoxx.Web;
@@ -92,9 +94,6 @@ app.MapPurchaseEndpoints();
 app.MapDashboardEndpoints();
 
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
-
-app.MapRazorComponents<Stoxx.Web.Components.App>()
-    .AddInteractiveServerRenderMode();
 
 app.MapRazorComponents<Stoxx.Web.Components.App>()
     .AddInteractiveServerRenderMode();
