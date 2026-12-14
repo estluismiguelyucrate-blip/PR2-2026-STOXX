@@ -35,14 +35,14 @@ public static class AuthEndpoints
             AppDbContext db,
             IPasswordHasher<AppUser> hasher) =>
         {
-            var validation = ValidateCredentials(request.Name, request.UserName, request.Password);
+            var validation = RequestValidation.ValidateCredentials(request.Name, request.UserName, request.Password);
             if (validation is not null) return Results.BadRequest(new { message = validation });
             if (await db.Users.AnyAsync()) return Results.Conflict(new { message = "La configuración inicial ya se completó." });
         
             var user = new AppUser
             {
                 Name = request.Name.Trim(),
-                UserName = NormalizeUserName(request.UserName),
+                UserName = RequestValidation.NormalizeUserName(request.UserName),
                 Role = Roles.Admin
             };
             user.PasswordHash = hasher.HashPassword(user, request.Password);
@@ -67,7 +67,7 @@ public static class AuthEndpoints
         {
             if (string.IsNullOrWhiteSpace(request.UserName) || string.IsNullOrEmpty(request.Password))
                 return Results.Json(new { message = "Usuario o contraseña incorrectos." }, statusCode: StatusCodes.Status401Unauthorized);
-            var userName = NormalizeUserName(request.UserName);
+            var userName = RequestValidation.NormalizeUserName(request.UserName);
             var user = await db.Users.SingleOrDefaultAsync(x => x.UserName == userName);
             if (user is null || hasher.VerifyHashedPassword(user, user.PasswordHash, request.Password) == PasswordVerificationResult.Failed)
                 return Results.Json(new { message = "Usuario o contraseña incorrectos." }, statusCode: StatusCodes.Status401Unauthorized);
