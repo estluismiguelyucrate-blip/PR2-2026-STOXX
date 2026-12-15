@@ -8,8 +8,9 @@ Este directorio organiza los materiales de entrega, defensa y demostración del 
 |---|---|---|
 | Presentación final | [Presentacion-STOXX-Defensa-Final.pptx](presentacion/Presentacion-STOXX-Defensa-Final.pptx) | Presentar el propósito, módulos, flujo de venta y persistencia SQLite del proyecto. |
 | Video de demostración web | [STOXX-Presentacion-Web.mp4](video/STOXX-Presentacion-Web.mp4) | Recorrido narrado de la funcionalidad web, 3 min 43 s. |
+| Manual de usuario | [MANUAL_USUARIO.md](../../MANUAL_USUARIO.md) | Flujos disponibles y opciones según rol. |
 | Subtítulos | [STOXX-Presentacion-Web-subtitulos.srt](video/STOXX-Presentacion-Web-subtitulos.srt) | Subtítulos del video. |
-| Aportes individuales | [Informe PDF](informe/Informe-aportes-individuales-Luis-Miguel.pdf) y [fuente Markdown](informe/aportes-individuales-luis-miguel.md) | Informe individual para Moodle. |
+| Aportes individuales | [Informe PDF de Luis Miguel](informe/Informe-aportes-individuales-Luis-Miguel.pdf), [fuente de Luis Miguel](informe/aportes-individuales-luis-miguel.md) y [contribución de Heydam](../equipo/aportes-individuales-heydam-matias-cespedes-hurtado.md) | El informe de Heydam está en Markdown; confirma si Moodle requiere también PDF. |
 | Código | [`src/Stoxx.Web`](../../src/Stoxx.Web) | Aplicación ASP.NET Core y Blazor Server. |
 | Documentación | [Índice](../README.md) | Arquitectura, instalación, datos, QA y guía de usuario. |
 

@@ -9,3 +9,4 @@ Los cambios de versiones anteriores no se reconstruyen aquí. A partir de este a
 - Estándares de contribución, seguridad, formato y exclusión de archivos locales.
 - Índice y documentación de arquitectura, requisitos, datos, operación y equipo.
 - Plantillas de Issues y pull requests.
+- Siete pruebas unitarias xUnit para los límites monetarios y registro E-13 de verificación funcional local en SQLite temporal.

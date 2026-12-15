@@ -9,7 +9,7 @@ Aplicación web académica para registrar ventas, controlar inventario y consult
 - **Tipo:** MVP académico en desarrollo y validación.
 - **Aplicación publicada:** [stocks-con-3x.onrender.com](https://stocks-con-3x.onrender.com/). La [nota rápida de acceso para la demostración](DEMO_STOXX.txt) permite compartir el enlace; la disponibilidad y la configuración de la cuenta administradora deben verificarse antes de cada demostración.
 - **Base de datos:** la aplicación web usa SQLite mediante Entity Framework Core. Localmente crea `src/Stoxx.Web/data/stoxx.db`; en Render usa el disco persistente montado en `/var/data`.
-- **Estado de calidad:** los recorridos manuales históricos están descritos en la [matriz de QA](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md).
+- **Estado de calidad:** los resultados históricos y la reejecución local TC-01–TC-13 se distinguen en la [matriz de QA](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md) y [E-13](QA/evidencias/E-13-pruebas-hito5-local-2026-12-15.md). No acreditan la versión desplegada en Render.
 
 ## Propósito y alcance
 
@@ -76,9 +76,9 @@ La matriz de [pruebas manuales](QA/casos-prueba/MATRIZ_PRUEBAS_MVP.md) indica c�
 
 - [Entrega Demo Day](docs/entrega/README.md): presentación final, video narrado, subtítulos, guion para la demostración, resumen de tablas principales e informe individual para Moodle.
 - [Índice de documentación](docs/README.md): guía de ubicación de alcance, requisitos, arquitectura, datos, planificación, diagramas, manuales y equipo.
-- [Arquitectura](docs/arquitectura.md), [modelo de datos](docs/modelo-de-datos.md) y [manual de ejecución local](docs/manuales/instalacion-y-ejecucion.md).
+- [Manual de usuario](MANUAL_USUARIO.md), [arquitectura](docs/arquitectura.md), [modelo de datos](docs/modelo-de-datos.md) y [manual de instalación y ejecución](docs/manuales/instalacion-y-ejecucion.md).
 - [Lista de entrega del Hito 5](docs/entrega-hito-5.md).
-- [Informe individual de aportes verificables](docs/equipo/aportes-individuales-luis-miguel.md).
+- [Informe individual de aportes verificables de Luis Miguel](docs/equipo/aportes-individuales-luis-miguel.md) y [contribución de Heydam](docs/equipo/aportes-individuales-heydam-matias-cespedes-hurtado.md); el commit de Heydam aún no se ha publicado.
 - [Criterios de cierre y madurez](docs/proyecto/PLAN_CIERRE_MADUREZ.md).
 - [Planificación y cronograma de cierre](docs/planificacion/CRONOGRAMA_MADUREZ.md) y [seguimiento del Gantt](docs/gantt/seguimiento.md).
 - [Responsabilidades y riesgos](docs/gestion/RIESGOS_Y_RESPONSABILIDADES.md).
@@ -110,5 +110,6 @@ Consulta [SECURITY.md](SECURITY.md) para reportar vulnerabilidades. La licencia 
 ## Preparación RC1 y QA
 
 - [Notas de versión v1.0.0-rc.1](docs/RELEASE_NOTES_v1.0.0-rc.1.md) documentan dependencias, ejecución y estado real de validación.
+- [Borrador no publicado de v1.0.0](docs/RELEASE_NOTES_v1.0.0.md) enumera las comprobaciones que faltan para la release final.
 - Issue de seguimiento para los recorridos manuales pendientes: [QA RC1, TC-02 a TC-13](https://github.com/estluismiguelyucrate-blip/PR2-2026-STOXX/issues/2).
-- En el clon limpio, la suite automatizada se ejecutó en Release con **5 aprobadas, 0 fallidas y 0 omitidas**. La matriz manual mantiene sus 12 casos restantes pendientes de ejecución/evidencia.
+- En el commit local 43e92ee5fd6be45bb8458b4ea615f2b32f48af64 de integration/sqlite-delivery, la suite automatizada se verificó en Release: **12 aprobadas, 0 fallidas y 0 omitidas**. Incluye siete pruebas unitarias de MoneyLimits y cinco pruebas de integración con SQLite temporal; el registro está en [E-12](QA/evidencias/E-12-pruebas-automatizadas-2026-12-15.md). Este commit aún no tiene una ejecución de CI en GitHub. TC-01–TC-13 se reejecutaron localmente en SQLite aislado según E-13; el despliegue y la persistencia en Render siguen sin verificarse.
