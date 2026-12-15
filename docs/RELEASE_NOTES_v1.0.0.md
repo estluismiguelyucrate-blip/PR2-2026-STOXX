@@ -19,7 +19,7 @@ El registro de QR no verifica pagos con un banco. El producto no emite facturas 
 
 ## Verificación local registrada
 
-En el commit local 43e92ee5fd6be45bb8458b4ea615f2b32f48af64, la solución restauró y compiló en Release sin advertencias ni errores; la suite automatizada obtuvo 12 aprobadas, 0 fallidas y 0 omitidas. Las pruebas de integración usan SQLite temporal. Consulta [E-12](../QA/evidencias/E-12-pruebas-automatizadas-2026-12-15.md).
+En una ejecución local sobre el commit 43e92ee5fd6be45bb8458b4ea615f2b32f48af64, publicado en `origin/integration/sqlite-delivery`, la solución restauró y compiló en Release sin advertencias ni errores; la suite automatizada obtuvo 12 aprobadas, 0 fallidas y 0 omitidas. Las pruebas de integración usan SQLite temporal. Consulta [E-12](../QA/evidencias/E-12-pruebas-automatizadas-2026-12-15.md).
 
 ## Pendientes antes de declarar v1.0.0
 

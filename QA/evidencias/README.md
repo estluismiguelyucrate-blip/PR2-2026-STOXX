@@ -26,7 +26,7 @@ Usar los nombres TC-01 a TC-14 definidos en la matriz, por ejemplo:
 - [E-07 — GitHub Actions](E-07-github-actions-2026-10-20.md): compilación correcta y 5 de 5 pruebas automatizadas aprobadas en el commit `32bed0c`.
 - [E-10 — SQL Server local, histórica](E-10-sqlserver-local-2026-12-13.md): conexión local a SQL Server 2025 Express, creación de las siete tablas y respuesta HTTP 200 en una configuración anterior.
 - [E-11 — pruebas automatizadas históricas](E-11-pruebas-automatizadas-2026-12-14.md): 5/5 aprobadas en Release sobre el commit indicado; la suite usa SQLite temporal.
-- [E-12 — pruebas automatizadas actuales](E-12-pruebas-automatizadas-2026-12-15.md): restauración y compilación Release correctas; 12/12 pruebas aprobadas en el commit local, aún no publicado.
+- [E-12 — pruebas automatizadas actuales](E-12-pruebas-automatizadas-2026-12-15.md): restauración y compilación Release correctas; 12/12 pruebas aprobadas en una ejecución local sobre el commit 43e92ee5fd6be45bb8458b4ea615f2b32f48af64, publicado en `origin/integration/sqlite-delivery`.
 - [E-13 — reejecución funcional local](E-13-pruebas-hito5-local-2026-12-15.md): TC-01–TC-13 verificadas en SQLite aislado; sin Render ni capturas guardadas.
 
 Para la exposición del producto usa la [presentación final SQLite](../../docs/entrega/presentacion/Presentacion-STOXX-Defensa-Final.pptx). La [presentación Hito 5 con SQL Server](../../docs/presentacion/Presentacion-Hito-5-SQLServer.pptx) se conserva como material histórico y no describe el proveedor actual. Consulta también la [nota técnica del proyecto](../../docs/proyecto/Proyecto_Programa_Unido_con_Gantt_actualizado.pdf).

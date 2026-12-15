@@ -10,7 +10,7 @@ Ejecutar cada caso con datos ficticios. Antes de la ejecución, registrar la fec
 
 **Estados registrados:** TC-01–TC-13 y TC-14 conservan resultados históricos de sus respectivas fechas y configuraciones. No deben interpretarse como una comprobación del commit actual sin repetirlos.
 
-> **Nota de vigencia:** el commit local 43e92ee5fd6be45bb8458b4ea615f2b32f48af64 de integration/sqlite-delivery usa SQLite y aún no se ha publicado. TC-14 y E-10 documentan una ejecución histórica con SQL Server, no el proveedor actual. Los estados originales de TC-01–TC-13 y las evidencias E-08/E-09/E-11 son históricos; la reejecución local de TC-01–TC-13 en SQLite temporal el 15-12-2026 está registrada en E-13. E-12 acredita la suite automatizada local. Ni E-12 ni E-13 verifican el despliegue o la persistencia del archivo SQLite en Render.
+> **Nota de vigencia:** el commit 43e92ee5fd6be45bb8458b4ea615f2b32f48af64 de integration/sqlite-delivery usa SQLite y está publicado en `origin/integration/sqlite-delivery`; aún no está integrado en `main`. TC-14 y E-10 documentan una ejecución histórica con SQL Server, no el proveedor actual. Los estados originales de TC-01–TC-13 y las evidencias E-08/E-09/E-11 son históricos; la reejecución local de TC-01–TC-13 en SQLite temporal el 15-12-2026 está registrada en E-13. E-12 acredita la suite automatizada local. Ni E-12 ni E-13 verifican el despliegue o la persistencia del archivo SQLite en Render.
 
 | ID | Prueba y pasos | Resultado esperado | Estado | Evidencia |
 |---|---|---|---|---|
@@ -65,7 +65,7 @@ Se incorporó un proyecto de pruebas de integración en `tests/Stoxx.Web.Tests/`
 
 ## Verificación automatizada actual
 
-El 15-12-2026 se restauró la solución, se compiló en Release y se ejecutó la suite completa en el commit local 43e92ee5fd6be45bb8458b4ea615f2b32f48af64. Resultado: 12 aprobadas, 0 fallidas y 0 omitidas; compilación con 0 advertencias y 0 errores. Siete casos unitarios comprueban MoneyLimits.IsValid; cinco pruebas de integración utilizan una base SQLite temporal configurada por la fábrica de pruebas. Consulta [E-12](../evidencias/E-12-pruebas-automatizadas-2026-12-15.md). Esta ejecución no probó el servicio desplegado ni realizó los casos manuales TC-01–TC-13.
+El 15-12-2026 se restauró la solución, se compiló en Release y se ejecutó la suite completa localmente sobre el commit 43e92ee5fd6be45bb8458b4ea615f2b32f48af64, publicado en `origin/integration/sqlite-delivery`. Resultado: 12 aprobadas, 0 fallidas y 0 omitidas; compilación con 0 advertencias y 0 errores. Siete casos unitarios comprueban MoneyLimits.IsValid; cinco pruebas de integración utilizan una base SQLite temporal configurada por la fábrica de pruebas. Consulta [E-12](../evidencias/E-12-pruebas-automatizadas-2026-12-15.md). Esta ejecución no probó el servicio desplegado ni realizó los casos manuales TC-01–TC-13.
 
 ## Registro de ejecución
 
